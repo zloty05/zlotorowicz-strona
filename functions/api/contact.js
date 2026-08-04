@@ -33,7 +33,14 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Niepoprawne dane formularza.' }, 400)
   }
 
-  const { name, company, email, phone, message } = data || {}
+  const { name, company, email, phone, message, website } = data || {}
+
+  // Honeypot: pole `website` jest ukryte w formularzu — ludzie go nie wypełniają.
+  // Jeśli przyszło z wartością, to bot. Cichy odrzut (200 ok:true), żeby nie zdradzać
+  // pułapki; mail NIE jest wysyłany.
+  if (website) {
+    return json({ ok: true })
+  }
 
   // Walidacja po stronie serwera (nie ufamy frontendowi).
   if (!name?.trim() || !email?.trim() || !message?.trim()) {

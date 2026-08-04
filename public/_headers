@@ -1,0 +1,8 @@
+# Nagłówki bezpieczeństwa — Cloudflare Pages (kopiowane 1:1 do dist/).
+# Bez Content-Security-Policy (świadomie — uniknięcie regresji na Resend/fonty/inline-style).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains

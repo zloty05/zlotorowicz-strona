@@ -147,6 +147,17 @@ function Contact() {
                 )}
               </div>
 
+              {/* Honeypot — pułapka na boty. Ukryte i poza tab-order; ludzie go nie
+                  wypełniają. Jeśli przyjdzie z wartością, backend cicho odrzuca. */}
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+                {...register('website')}
+              />
+
               {error && (
                 <p className="rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                   {error}
