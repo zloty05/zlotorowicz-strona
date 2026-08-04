@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import SectionLabel from '../ui/SectionLabel'
 import Button from '../ui/Button'
 import AutomationChart from '../ui/AutomationChart'
+import { ssrInitial } from '../../lib/motionSSR'
 
 function Hero() {
   const scrollTo = (id) => (e) => {
@@ -14,13 +15,20 @@ function Hero() {
       <div className="grid items-center gap-12 md:grid-cols-[1.4fr_1fr]">
         {/* Lewa kolumna — treść */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={ssrInitial({ opacity: 0, y: 24 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
           <SectionLabel label="Automatyzacja Procesów Biznesowych" />
 
-          <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl">
+          {/* aria-label: <br /> łamie linie wizualnie, ale przy ekstrakcji tekstu
+              skleja wyrazy („pracanie musi zajmowaćTwojego"). Etykieta daje
+              czytnikom ekranu i crawlerom poprawnie rozdzielone zdanie.
+              Treść i łamanie linii pozostają bez zmian. */}
+          <h1
+            className="text-4xl font-bold leading-tight text-ink sm:text-5xl"
+            aria-label="Powtarzalna praca nie musi zajmować Twojego czasu."
+          >
             Powtarzalna praca
             <br />
             nie musi zajmować
@@ -45,7 +53,7 @@ function Hero() {
 
         {/* Prawa kolumna — wykres efektu automatyzacji */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={ssrInitial({ opacity: 0, y: 24 })}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
         >

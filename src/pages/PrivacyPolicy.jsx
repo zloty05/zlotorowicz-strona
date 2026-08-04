@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import SectionLabel from '../components/ui/SectionLabel'
+import Seo from '../components/Seo'
+import { SITE_NAME } from '../lib/seo'
 
 const EMAIL = 'kacper@zlotorowicz.com'
 // Data ostatniej aktualizacji polityki (ręcznie aktualizuj przy zmianach treści).
@@ -26,6 +28,14 @@ function PrivacyPolicy() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-12 md:py-16">
+      {/* noindex: strona formalna, nie ma wartości w wynikach wyszukiwania,
+          ale linki z niej mają być śledzone (follow). */}
+      <Seo
+        path="/polityka-prywatnosci"
+        title={`Polityka Prywatności · ${SITE_NAME}`}
+        description="Zasady przetwarzania danych osobowych w serwisie zlotorowicz.com — administrator, cele, podstawy prawne, okres przechowywania i prawa użytkownika."
+        noindex
+      />
       <Link
         to="/"
         className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition hover:text-gold"

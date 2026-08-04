@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import Section from '../ui/Section'
 import SectionLabel from '../ui/SectionLabel'
 import ProjectCard from '../ui/ProjectCard'
+import { ssrInitial } from '../../lib/motionSSR'
 import { projects } from '../../data/projects'
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.1 } } }
@@ -23,7 +24,7 @@ function CaseStudies() {
 
       <motion.div
         variants={container}
-        initial="hidden"
+        initial={ssrInitial('hidden')}
         whileInView="show"
         viewport={{ once: true, margin: '-80px' }}
         className="mt-10 grid gap-6 md:grid-cols-2"

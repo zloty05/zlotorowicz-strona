@@ -61,7 +61,11 @@ function About() {
           {photoOk ? (
             <img
               src={PHOTO_SRC}
-              alt="Kacper Złotorowicz"
+              alt="Kacper Złotorowicz — konsultant automatyzacji procesów biznesowych"
+              width="600"
+              height="800"
+              loading="lazy"
+              decoding="async"
               onError={() => setPhotoOk(false)}
               className="aspect-[3/4] w-full rounded-lg border border-surface-border object-cover"
             />

@@ -4,6 +4,10 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react'
 import SectionLabel from '../components/ui/SectionLabel'
 import Badge from '../components/ui/Badge'
+import { ssrInitial } from '../lib/motionSSR'
+import Seo from '../components/Seo'
+import { SITE_NAME, clamp } from '../lib/seo'
+import { creativeWorkLd } from '../lib/jsonld'
 import { projects } from '../data/projects'
 
 // Renderuje wartość wyniku: para before→after lub pojedyncza wartość.
@@ -34,6 +38,13 @@ function ProjectDetail() {
   if (!project) {
     return (
       <main className="mx-auto max-w-5xl px-6 py-20">
+        {/* noindex — nieistniejący slug nie ma trafić do indeksu. */}
+        <Seo
+          path={`/portfolio/${slug ?? ''}`}
+          title={`Nie znaleziono projektu · ${SITE_NAME}`}
+          description="Ten projekt nie istnieje lub został przeniesiony."
+          noindex
+        />
         <h1 className="text-3xl font-bold text-ink">Nie znaleziono projektu</h1>
         <p className="mt-4 text-base text-ink-soft">
           Ten projekt nie istnieje lub został przeniesiony.
@@ -54,6 +65,14 @@ function ProjectDetail() {
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12 md:py-16">
+      {/* Opis do wyszukiwarki bierzemy z pola `solution` (156–235 zn., proza
+          nasycona słowami kluczowymi), nie z krótkiego `tagline`. */}
+      <Seo
+        path={`/portfolio/${project.slug}`}
+        title={`${title} · ${SITE_NAME}`}
+        description={clamp(project.solution)}
+        jsonLd={creativeWorkLd(project)}
+      />
       {/* Powrót */}
       <Link
         to="/portfolio"
@@ -65,7 +84,7 @@ function ProjectDetail() {
 
       {/* Hero projektu */}
       <motion.header
-        initial={{ opacity: 0, y: 16 }}
+        initial={ssrInitial({ opacity: 0, y: 16 })}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="mt-6"
@@ -99,14 +118,14 @@ function ProjectDetail() {
 
       {/* O projekcie */}
       <section className="mt-14">
-        <SectionLabel label="O projekcie" />
+        <SectionLabel label="O projekcie" as="h2" />
         <p className="max-w-3xl text-base leading-relaxed text-ink-soft">{overview}</p>
       </section>
 
       {/* Jak to działa */}
       {how?.length > 0 && (
         <section className="mt-14">
-          <SectionLabel label="Jak to działa" />
+          <SectionLabel label="Jak to działa" as="h2" />
           <div className="mt-2 grid gap-x-10 gap-y-8 sm:grid-cols-2">
             {how.map((step, i) => (
               <div key={step} className="relative pl-2">
@@ -123,7 +142,7 @@ function ProjectDetail() {
       {/* Kluczowe funkcje */}
       {features?.length > 0 && (
         <section className="mt-14">
-          <SectionLabel label="Kluczowe funkcje" />
+          <SectionLabel label="Kluczowe funkcje" as="h2" />
           <ul className="mt-2 grid gap-3 sm:grid-cols-2">
             {features.map((f) => (
               <li key={f} className="flex items-start gap-3">
@@ -140,7 +159,7 @@ function ProjectDetail() {
       {/* Wyniki */}
       {results?.length > 0 && (
         <section className="mt-14">
-          <SectionLabel label="Wyniki" />
+          <SectionLabel label="Wyniki" as="h2" />
           <div className="mt-2 grid gap-4 sm:grid-cols-2">
             {results.map((r) => (
               <div
@@ -160,7 +179,7 @@ function ProjectDetail() {
       {/* Korzyści */}
       {benefits?.length > 0 && (
         <section className="mt-14">
-          <SectionLabel label="Korzyści" />
+          <SectionLabel label="Korzyści" as="h2" />
           <ul className="mt-2 space-y-3">
             {benefits.map((b) => (
               <li key={b} className="flex items-start gap-3">

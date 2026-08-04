@@ -6,6 +6,9 @@ import Process from '../components/sections/Process'
 import CaseStudies from '../components/sections/CaseStudies'
 import About from '../components/sections/About'
 import Contact from '../components/sections/Contact'
+import Seo from '../components/Seo'
+import { SITE_NAME, HOME_DESCRIPTION } from '../lib/seo'
+import { personLd } from '../lib/jsonld'
 
 function Home() {
   const location = useLocation()
@@ -22,6 +25,12 @@ function Home() {
 
   return (
     <main>
+      <Seo
+        path="/"
+        title={`${SITE_NAME} · Automatyzacja Procesów Biznesowych`}
+        description={HOME_DESCRIPTION}
+        jsonLd={personLd}
+      />
       <Hero />
       <Services />
       <Process />

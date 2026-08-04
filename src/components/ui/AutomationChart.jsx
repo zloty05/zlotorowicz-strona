@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { TrendingUp, TrendingDown } from 'lucide-react'
+import { ssrInitial } from '../../lib/motionSSR'
 
 // Wykres narracyjny do Hero: pokazuje trend, nie zmyślone liczby.
 // Złota krzywa automatyzacji pnie się w górę; pod spodem maleją słupki
@@ -44,7 +45,7 @@ function AutomationChart() {
         <motion.path
           d={area}
           fill="url(#areaFill)"
-          initial={{ opacity: 0 }}
+          initial={ssrInitial({ opacity: 0 })}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.4 }}
         />
@@ -56,7 +57,7 @@ function AutomationChart() {
           stroke="url(#lineStroke)"
           strokeWidth="3"
           strokeLinecap="round"
-          initial={{ pathLength: 0, opacity: 0 }}
+          initial={ssrInitial({ pathLength: 0, opacity: 0 })}
           animate={{ pathLength: 1, opacity: 1 }}
           transition={{ duration: 1.1, ease: 'easeInOut' }}
         />
@@ -69,7 +70,7 @@ function AutomationChart() {
           fill="#C4992A"
           stroke="#fff"
           strokeWidth="2"
-          initial={{ scale: 0 }}
+          initial={ssrInitial({ scale: 0 })}
           animate={{ scale: 1 }}
           transition={{ duration: 0.3, delay: 1.1 }}
           style={{ transformBox: 'fill-box', transformOrigin: 'center' }}

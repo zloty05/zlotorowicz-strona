@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ssrInitial } from '../../lib/motionSSR'
 
 // Wrapper sekcji z animacją wejścia przy scroll (wg CLAUDE.md).
 // Ujednolica id, max-width i padding pionowy dla wszystkich sekcji strony.
@@ -6,7 +7,7 @@ function Section({ id, className = '', children, ...props }) {
   return (
     <motion.section
       id={id}
-      initial={{ opacity: 0, y: 24 }}
+      initial={ssrInitial({ opacity: 0, y: 24 })}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.5 }}

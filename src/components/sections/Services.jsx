@@ -3,6 +3,7 @@ import { Cpu, GitMerge, ScanText, LayoutDashboard } from 'lucide-react'
 import Section from '../ui/Section'
 import SectionLabel from '../ui/SectionLabel'
 import Card from '../ui/Card'
+import { ssrInitial } from '../../lib/motionSSR'
 
 const services = [
   {
@@ -45,7 +46,7 @@ function Services() {
 
       <motion.div
         variants={container}
-        initial="hidden"
+        initial={ssrInitial('hidden')}
         whileInView="show"
         viewport={{ once: true, margin: '-80px' }}
         className="mt-10 grid gap-6 sm:grid-cols-2"

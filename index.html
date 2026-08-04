@@ -4,41 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Kacper Złotorowicz — Automatyzacja Procesów Biznesowych. Buduję systemy, które przejmują żmudne, powtarzalne zadania w Twojej firmie — szybko, tanio i z użyciem AI tam gdzie to naprawdę ma sens."
-    />
     <meta name="author" content="Kacper Złotorowicz" />
-    <link rel="canonical" href="https://zlotorowicz.com/" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Kacper Złotorowicz" />
-    <meta property="og:title" content="Kacper Złotorowicz — Automatyzacja Procesów Biznesowych" />
-    <meta
-      property="og:description"
-      content="Buduję systemy, które przejmują żmudne, powtarzalne zadania w Twojej firmie — szybko, tanio i z użyciem AI tam, gdzie to naprawdę ma sens."
-    />
-    <meta property="og:url" content="https://zlotorowicz.com/" />
-    <meta property="og:image" content="https://zlotorowicz.com/og-image.png" />
+    <!-- UWAGA: <title>, description, canonical, og:* i twitter:* NIE są tutaj —
+         ustawia je per strona komponent src/components/Seo.jsx (natywne hoistables
+         React 19), a prerender (scripts/prerender.mjs) wstrzykuje je do tego <head>.
+         Powielenie ich tutaj dałoby dwa <title> i dwa canonical w surowym HTML,
+         a crawler bierze pierwszy z brzegu — czyli zły. Nie dodawać ich z powrotem. -->
+
+    <!-- Wymiary banera OG są identyczne dla wszystkich stron, więc zostają w szablonie. -->
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kacper Złotorowicz — Automatyzacja Procesów Biznesowych" />
-    <meta property="og:locale" content="pl_PL" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Kacper Złotorowicz — Automatyzacja Procesów Biznesowych" />
-    <meta
-      name="twitter:description"
-      content="Buduję systemy, które przejmują żmudne, powtarzalne zadania w Twojej firmie — szybko, tanio i z użyciem AI tam, gdzie to naprawdę ma sens."
-    />
-    <meta name="twitter:image" content="https://zlotorowicz.com/og-image.png" />
 
     <!-- DM Sans hostowany lokalnie (public/fonts/, @font-face w src/styles/index.css).
          Bez CDN Google — strona nie wysyła IP użytkowników do Google (RODO). -->
-
-    <title>Kacper Złotorowicz · Automatyzacja Procesów Biznesowych</title>
   </head>
   <body>
     <div id="root"></div>

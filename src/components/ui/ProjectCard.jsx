@@ -6,7 +6,9 @@ import Badge from './Badge'
 // Karta pojedynczego projektu — używana w sekcji Realizacje i na stronie /portfolio.
 // Cała karta jest linkiem do dedykowanej podstrony /portfolio/:slug.
 // `flagship` powiększa kartę i wyróżnia złotym obramowaniem.
-function ProjectCard({ project, flagship = false }) {
+// `as` ustawia poziom nagłówka tytułu karty — domyślnie h3 (karta stoi pod H2
+// sekcji), ale na /portfolio karty są bezpośrednio pod H1, więc dostają h2.
+function ProjectCard({ project, flagship = false, as: TitleTag = 'h3' }) {
   const { slug, badge, title, problem, results, stack } = project
 
   return (
@@ -24,9 +26,11 @@ function ProjectCard({ project, flagship = false }) {
           {badge}
         </Badge>
 
-        <h3 className={`mt-4 font-semibold text-ink ${flagship ? 'text-2xl' : 'text-xl'}`}>
+        <TitleTag
+          className={`mt-4 font-semibold text-ink ${flagship ? 'text-2xl' : 'text-xl'}`}
+        >
           {title}
-        </h3>
+        </TitleTag>
 
         <p className="mt-3 text-base text-ink-soft">{problem}</p>
 
