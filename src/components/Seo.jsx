@@ -9,8 +9,10 @@ import { SITE_NAME, DEFAULT_OG, canonicalUrl } from '../lib/seo'
 // inaczej w surowym HTML byłyby duplikaty, a crawler bierze pierwszy z brzegu.
 function Seo({ path, title, description, image = DEFAULT_OG, noindex = false, jsonLd }) {
   const url = canonicalUrl(path)
-  // Podstrony realizacji to treść typu „artykuł"; reszta to zwykłe strony serwisu.
-  const ogType = path.startsWith('/portfolio/') ? 'article' : 'website'
+  // Podstrony realizacji i wpisy bloga to treść typu „artykuł"; reszta (w tym listy
+  // /portfolio i /blog) to zwykłe strony serwisu.
+  const ogType =
+    path.startsWith('/portfolio/') || path.startsWith('/blog/') ? 'article' : 'website'
 
   return (
     <>

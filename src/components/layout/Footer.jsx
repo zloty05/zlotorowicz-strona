@@ -7,9 +7,14 @@ function Footer() {
         <p>
           © {new Date().getFullYear()} Kacper Złotorowicz · Automatyzacja Procesów Biznesowych
         </p>
-        <Link to="/polityka-prywatnosci" className="transition hover:text-gold">
-          Polityka prywatności
-        </Link>
+        <nav className="flex items-center gap-5">
+          <Link to="/blog" className="transition hover:text-gold">
+            Blog
+          </Link>
+          <Link to="/polityka-prywatnosci" className="transition hover:text-gold">
+            Polityka prywatności
+          </Link>
+        </nav>
       </div>
     </footer>
   )

@@ -37,11 +37,12 @@ Język: polski.
 ## Stack (realny, zainstalowany)
 
 - **Vite 8** + **React 19**
-- **Tailwind CSS 3**
+- **Tailwind CSS 3** (+ `@tailwindcss/typography` — klasa `prose` w treści wpisów bloga)
 - **React Router 7** (SPA, BrowserRouter)
 - **Framer Motion 12** (animacje wejścia sekcji + wykres Hero)
 - **React Hook Form 7** (formularz kontaktowy)
 - **Lucide React** (ikony)
+- **markdown-it + gray-matter** (wpisy bloga: Markdown → HTML na etapie builda)
 - **Font:** DM Sans (300–700) — hostowany **lokalnie** (`public/fonts/`), bez CDN Google
 - **Hosting:** Cloudflare Pages + Pages Functions
 - **Mail:** Resend (przez funkcję serverless)
@@ -53,7 +54,8 @@ Język: polski.
 ```bash
 NODE_OPTIONS="--use-system-ca" npm install      # instalacja
 NODE_OPTIONS="--use-system-ca" npm run dev       # dev (Vite, ~5173) — UWAGA: /api/* NIE działa
-NODE_OPTIONS="--use-system-ca" npm run build     # produkcja → dist/
+NODE_OPTIONS="--use-system-ca" npm run build     # produkcja → dist/ (pełny łańcuch, niżej)
+NODE_OPTIONS="--use-system-ca" npm run posts     # tylko wpisy bloga: content/blog/*.md → src/data/posts.generated.js
 NODE_OPTIONS="--use-system-ca" npm run lint      # eslint
 NODE_OPTIONS="--use-system-ca" npm run preview   # podgląd builda (statyka, bez funkcji)
 
@@ -63,6 +65,11 @@ NODE_OPTIONS="--use-system-ca" npx wrangler pages dev dist --compatibility-date=
 
 `npm run dev` serwuje tylko frontend — Cloudflare Functions (`/api/contact`) działają
 wyłącznie pod `wrangler pages dev dist`.
+
+**Łańcuch `npm run build` (kolejność ma znaczenie):**
+`posts` → `build:client` → `build:ssg` → `prerender` → `sitemap` → `rss`.
+`posts` MUSI iść pierwsze — generuje `src/data/posts.generated.js`, który importuje
+`src/lib/routes.js` (źródło prawdy o trasach). Bez tego prerender nie wie o wpisach.
 
 ---
 
@@ -99,13 +106,19 @@ src/
     layout/        Navbar.jsx, Footer.jsx
     sections/      Hero, Services, Process, CaseStudies, About, Contact
     ui/            SectionLabel, Button, Card, Badge, Section (wrapper z animacją),
-                   ProjectCard (współdzielony), Bolt (logo), AutomationChart (wykres Hero)
+                   ProjectCard, PostCard (karta wpisu bloga), Bolt (logo),
+                   AutomationChart (wykres Hero)
   pages/           Home.jsx, Portfolio.jsx, ProjectDetail.jsx (podstrona projektu),
+                   Blog.jsx (lista wpisów), BlogPost.jsx (wpis),
                    PrivacyPolicy.jsx (Polityka Prywatności / RODO)
   data/            projects.js   (6 projektów + lista kategorii)
+                   posts.generated.js  ⚠️ GENEROWANY z content/blog/*.md — nie edytuj
   styles/          index.css     (Tailwind + @font-face DM Sans lokalnie + focus gold + smooth scroll)
-  App.jsx          routing: / → Home, /portfolio, /portfolio/:slug, /polityka-prywatnosci
+  App.jsx          routing: / → Home, /portfolio, /portfolio/:slug, /blog, /blog/:slug,
+                   /polityka-prywatnosci
   main.jsx         BrowserRouter
+content/
+  blog/            wpisy bloga w Markdown (źródło; kontrakt frontmattera — patrz niżej)
 functions/
   api/contact.js   Cloudflare Pages Function (onRequestPost) → Resend
 public/
@@ -116,25 +129,99 @@ public/
   fonts/           DM Sans .woff2 (wagi 300–700 × subset latin + latin-ext) — hostowany lokalnie
   photo-kacper.jpg zdjęcie do „O mnie" (~108 KB, 3:4) — About.jsx pokazuje je, z fallbackiem do placeholdera
   robots.txt       Allow: / + wskazanie sitemapy
-  sitemap.xml      9 URL (/, /portfolio, 6× projekt, /polityka-prywatnosci) — generowany
   _routes.json     {"include":["/api/*"]} — tylko API uruchamia Functions; reszta = SPA
 scripts/
   build-og-image.mjs  renderuje og-image.svg → og-image.png (sharp + osadzony DM Sans woff2)
-  build-sitemap.mjs   generuje sitemap.xml ze slugów z src/data/projects.js
+  build-posts.mjs     content/blog/*.md → src/data/posts.generated.js (+ twarda walidacja)
+  build-sitemap.mjs   generuje dist/sitemap.xml z tras w src/lib/routes.js
+  build-rss.mjs       generuje dist/rss.xml z wpisów bloga
 index.html         lang=pl, meta/OG/Twitter/canonical (font przez @font-face w styles/index.css)
 .dev.vars(.example) RESEND_API_KEY (lokalnie; .dev.vars w .gitignore)
 ```
 
 **Grafiki generowane:** po edycji `public/og-image.svg` uruchom
-`NODE_OPTIONS="--use-system-ca" node scripts/build-og-image.mjs`. Po dodaniu/zmianie
-projektu w `src/data/projects.js` zregeneruj sitemapę: `node scripts/build-sitemap.mjs`.
+`NODE_OPTIONS="--use-system-ca" node scripts/build-og-image.mjs`.
 `favicon.svg` jest wektorowy — serwowany bez renderu.
+
+**Pliki generowane przy buildzie** (nie edytować ręcznie): `src/data/posts.generated.js`,
+`dist/sitemap.xml`, `dist/rss.xml`. Sitemapa i RSS powstają z `src/lib/routes.js` oraz
+wpisów, więc po dodaniu projektu lub wpisu wystarczy `npm run build` — nic nie trzeba
+dopisywać ręcznie. `posts.generated.js` jest commitowany, żeby `npm run dev` działał
+bez wcześniejszego builda.
 
 Sekcje strony głównej (kolejność w `Home.jsx`):
 Hero → Services → Process → CaseStudies → About → Contact.
 Każda sekcja ma `id` zgodne z menu: `uslugi`, `realizacje`, `o-mnie`, `kontakt`
 (+ `proces`). Hero = góra strony. Navbar po kliknięciu menu ustawia też hash w URL
 (`/#o-mnie`) przez `history.replaceState` — kopiowalne kotwice.
+
+---
+
+## Blog — `/blog` i `/blog/:slug`
+
+Wpisy o funkcjach wdrażanych we własnych projektach. Sekcja w menu nazywa się **„Blog"**,
+ale H1 strony listy to **„Jak to budowałem"** (świadomy wyróżnik).
+
+### Jak dodać wpis
+
+1. Utwórz `content/blog/<slug>.md` z frontmatterem (niżej).
+2. `NODE_OPTIONS="--use-system-ca" npm run build` — reszta dzieje się sama:
+   trasa, prerender, sitemapa, RSS, meta, JSON-LD i tag na liście filtrów.
+3. `git push origin master`.
+
+### Kontrakt frontmattera
+
+```yaml
+---
+slug: slownik-i-srodowiska      # kebab-case, bez polskich znaków; wyznacza URL
+title: Pełny tytuł wpisu
+date: '2026-08-05'              # YYYY-MM-DD, W CUDZYSŁOWIE (bez niego YAML da obiekt Date)
+tags: [Supabase, Migracje]      # opcjonalne; zasilają filtr na /blog
+project: translatescorm         # opcjonalne; slug z src/data/projects.js
+lead: >                         # blok „Co z tego wynika dla firmy" — patrz niżej
+  Kilka zdań językiem skutku i ryzyka, bez kodu i nazw narzędzi.
+excerpt: Jedno zdanie.          # max 160 zn.; <meta description> + karta na liście + RSS
+---
+```
+
+`build-posts.mjs` waliduje to twardo i **wywala build** przy: braku wymaganego pola,
+złym formacie daty lub sluga, zduplikowanym slugu, `excerpt` > 160 znaków i `project`,
+którego nie ma w `projects.js`. Lepiej zatrzymać build niż opublikować wpis bez daty
+(psuje JSON-LD) albo z linkiem do nieistniejącego projektu.
+
+### Zasada redakcyjna: dwie ścieżki czytania
+
+Strona sprzedaje automatyzację **właścicielom MŚP**, a wpisy są techniczne. Dlatego
+każdy wpis otwiera wyróżniony blok **„Co z tego wynika dla firmy"** (pole `lead`):
+3–5 zdań o ryzyku, koszcie i skutku — **bez kodu i nazw narzędzi**. Nietechniczny
+czytelnik ma wyjść z sensem całości, czytając tylko ten blok. Pod nim idzie pełna
+techniczna głębia, bez rozwadniania — to ona dowodzi rzemiosła.
+
+### Architektura (dlaczego przez plik generowany)
+
+`src/lib/routes.js` (źródło prawdy o trasach) jest importowany **gołym Node** przez
+`prerender.mjs` i `build-sitemap.mjs` — bez Vite i bez bundlera. Taki import nie
+przełknie pluginu markdownowego ani JSX. Dlatego Markdown zamieniamy na czysty ESM
+(`src/data/posts.generated.js`) na etapie builda, a przeglądarka i prerender dostają
+gotowy HTML. **Markdown nigdy nie jest parsowany w przeglądarce.**
+
+Konsekwencja: `npm run posts` musi iść pierwsze w łańcuchu builda.
+
+Gdyby kiedyś potrzebne były interaktywne komponenty w treści (MDX), wymiana dotyczy
+tylko renderera w `build-posts.mjs` — trasy, komponenty i SEO zostają nietknięte.
+
+### Uwagi implementacyjne
+
+- Treść wpisu renderuje `dangerouslySetInnerHTML` w `BlogPost.jsx`. Bezpieczne:
+  źródłem są pliki z repo, nie input użytkownika.
+- Klasa `prose prose-brand` — wariant skonfigurowany w `tailwind.config.js` na tokenach
+  marki (ink/gold/surface), żeby wpis nie wyglądał jak obca wyspa.
+- `formatDatePl()` w `src/lib/seo.js` ma ręczną tablicę miesięcy zamiast
+  `toLocaleDateString('pl-PL')` — prerender działa w Node, przeglądarka we własnym ICU,
+  a różnica dałaby inny tekst w statycznym HTML niż po przejęciu strony przez React.
+- `lastmod` w sitemapie i `pubDate` w RSS pochodzą z daty wpisu, nie z daty builda.
+- Nieistniejący wpis: Cloudflare serwuje `dist/404.html` z prawdziwym statusem 404;
+  gałąź `!post` w `BlogPost.jsx` obsługuje tylko nawigację po stronie klienta.
 
 ---
 
@@ -228,8 +315,12 @@ nie jest zmyślona.
   Subsety latin + latin-ext (polskie znaki), wagi 300/400/500/600/700.
 - ✅ SEO/social: `index.html` ma komplet meta (description PL, OG z `og:image`,
   Twitter Card, `canonical`). Baner podglądu `public/og-image.png` (marka: granat +
-  złota błyskawica, DM Sans), `robots.txt` + `sitemap.xml` (9 URL). Po deployu warto
-  zgłosić sitemapę w Google Search Console i odświeżyć cache w LinkedIn Post Inspector.
+  złota błyskawica, DM Sans), `robots.txt` + `sitemap.xml` (10 URL: strona główna,
+  /portfolio, 6× projekt, /blog, 1× wpis). Po deployu warto zgłosić sitemapę w Google
+  Search Console i odświeżyć cache w LinkedIn Post Inspector.
+- ✅ Blog (`/blog`, `/blog/:slug`) — wpisy w Markdown, prerenderowane, z kanałem RSS
+  (`/rss.xml`) i JSON-LD `BlogPosting`. Pierwszy wpis: `slownik-i-srodowiska`.
+  Szczegóły i kontrakt frontmattera w sekcji „Blog" wyżej.
 
 ---
 

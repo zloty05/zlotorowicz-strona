@@ -28,3 +28,19 @@ export const clamp = (text, max = 160) => {
 // Gdyby canonical wskazywał wariant bez ukośnika, wskazywałby na adres, który się
 // przekierowuje — sprzeczny sygnał dla Google. Zweryfikowane na `wrangler pages dev`.
 export const canonicalUrl = (path) => `${ORIGIN}${path.endsWith('/') ? path : `${path}/`}`
+
+// Data wpisu bloga po polsku: '2026-08-05' → '5 sierpnia 2026'.
+//
+// Ręczna tablica miesięcy zamiast toLocaleDateString('pl-PL'): prerender działa w Node,
+// przeglądarka we własnym ICU — a różnica w wyniku dałaby inny tekst w statycznym HTML
+// niż po przejęciu strony przez React. Konstruujemy datę z części, bo new Date('...')
+// interpretuje sam YYYY-MM-DD jako UTC i w naszej strefie cofa dzień o jeden.
+const MONTHS_PL = [
+  'stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca',
+  'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia',
+]
+
+export const formatDatePl = (iso) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${d} ${MONTHS_PL[m - 1]} ${y}`
+}

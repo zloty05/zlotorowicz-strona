@@ -28,12 +28,14 @@ const indexable = routes.filter((r) => r.sitemap)
 // docelowy, nie przekierowujący. Spójne z canonicalUrl() w src/lib/seo.js.
 const withSlash = (path) => (path.endsWith('/') ? path : `${path}/`)
 
+// `lastmod`: data wpisu, jeśli trasa ją niesie (wpisy bloga), inaczej data builda.
+// Wpis nie zmienia się przy każdym deployu, więc podawanie „dziś" byłoby nieprawdą.
 const body = indexable
   .map(
-    ({ path, priority, changefreq }) =>
+    ({ path, priority, changefreq, lastmod }) =>
       `  <url>\n` +
       `    <loc>${ORIGIN}${withSlash(path)}</loc>\n` +
-      `    <lastmod>${today}</lastmod>\n` +
+      `    <lastmod>${lastmod ?? today}</lastmod>\n` +
       `    <changefreq>${changefreq}</changefreq>\n` +
       `    <priority>${priority}</priority>\n` +
       `  </url>`,

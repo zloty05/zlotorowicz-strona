@@ -6,6 +6,9 @@
 // do sitemap.xml, bo niesie <meta robots="noindex"> — noindex w sitemapie to błąd
 // raportowany w Google Search Console.
 import { projects } from '../data/projects.js'
+// Plik generowany przez scripts/build-posts.mjs z content/blog/*.md — dlatego `npm run
+// posts` musi iść jako pierwsze w łańcuchu builda.
+import { posts } from '../data/posts.generated.js'
 
 export const routes = [
   { path: '/', priority: '1.0', changefreq: 'monthly', sitemap: true },
@@ -15,6 +18,16 @@ export const routes = [
     priority: '0.6',
     changefreq: 'yearly',
     sitemap: true,
+  })),
+  { path: '/blog', priority: '0.7', changefreq: 'weekly', sitemap: true },
+  // `lastmod` z daty wpisu, nie z daty builda — treść wpisu się nie zmienia przy
+  // każdym deployu, a fałszywe „zaktualizowano dziś" obniża zaufanie crawlera.
+  ...posts.map((p) => ({
+    path: `/blog/${p.slug}`,
+    priority: '0.6',
+    changefreq: 'yearly',
+    sitemap: true,
+    lastmod: p.date,
   })),
   { path: '/polityka-prywatnosci', priority: '0.3', changefreq: 'yearly', sitemap: false },
   // Trafia do dist/404.html — Cloudflare Pages serwuje go z prawdziwym statusem 404

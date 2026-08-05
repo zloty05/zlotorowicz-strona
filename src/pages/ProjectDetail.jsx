@@ -6,9 +6,10 @@ import SectionLabel from '../components/ui/SectionLabel'
 import Badge from '../components/ui/Badge'
 import { ssrInitial } from '../lib/motionSSR'
 import Seo from '../components/Seo'
-import { SITE_NAME, clamp } from '../lib/seo'
+import { SITE_NAME, clamp, formatDatePl } from '../lib/seo'
 import { creativeWorkLd } from '../lib/jsonld'
 import { projects } from '../data/projects'
+import { posts } from '../data/posts.generated'
 
 // Renderuje wartość wyniku: para before→after lub pojedyncza wartość.
 // Logika spójna z ui/ProjectCard.jsx.
@@ -62,6 +63,9 @@ function ProjectDetail() {
 
   const { badge, title, tagline, overview, how, features, benefits, results, stack, liveUrl } =
     project
+
+  // Wpisy bloga opisujące ten projekt — domyka pętlę portfolio → blog → portfolio.
+  const relatedPosts = posts.filter((p) => p.project === project.slug)
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-12 md:py-16">
@@ -190,6 +194,29 @@ function ProjectDetail() {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {/* Wpisy bloga o tym projekcie */}
+      {relatedPosts.length > 0 && (
+        <section className="mt-14">
+          <SectionLabel label="Wpisy o tym projekcie" as="h2" />
+          <div className="mt-2 flex flex-col gap-3">
+            {relatedPosts.map((p) => (
+              <Link
+                key={p.slug}
+                to={`/blog/${p.slug}`}
+                className="group flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg border border-surface-border bg-surface-card p-5 transition hover:border-gold hover:shadow-md"
+              >
+                <span className="flex-1 text-base font-medium text-ink transition group-hover:text-gold-dark">
+                  {p.title}
+                </span>
+                <time dateTime={p.date} className="text-sm text-ink-faint">
+                  {formatDatePl(p.date)}
+                </time>
+              </Link>
+            ))}
+          </div>
         </section>
       )}
 

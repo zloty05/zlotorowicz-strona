@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:client && npm run build:ssg && npm run prerender && npm run sitemap",
+    "build": "npm run posts && npm run build:client && npm run build:ssg && npm run prerender && npm run sitemap && npm run rss",
     "build:client": "vite build",
     "build:ssg": "vite build --config vite.ssg.config.js",
+    "posts": "node scripts/build-posts.mjs",
     "prerender": "node scripts/prerender.mjs",
     "sitemap": "node scripts/build-sitemap.mjs",
+    "rss": "node scripts/build-rss.mjs",
     "og": "node scripts/build-og-image.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -19,7 +21,9 @@
   },
   "dependencies": {
     "framer-motion": "^12.40.0",
+    "gray-matter": "^4.0.3",
     "lucide-react": "^1.17.0",
+    "markdown-it": "^15.0.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-hook-form": "^7.78.0",
@@ -27,6 +31,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/typography": "^0.5.20",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",

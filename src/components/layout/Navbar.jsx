@@ -4,9 +4,12 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import Bolt from '../ui/Bolt'
 
+// Dwa rodzaje pozycji menu: `id` = kotwica na stronie głównej (przewijanie),
+// `to` = własna trasa (przejście routerem). Blog jest pierwszą pozycją tego drugiego typu.
 const links = [
   { label: 'Usługi', id: 'uslugi' },
   { label: 'Realizacje', id: 'realizacje' },
+  { label: 'Blog', to: '/blog' },
   { label: 'O mnie', id: 'o-mnie' },
   { label: 'Kontakt', id: 'kontakt' },
 ]
@@ -58,15 +61,25 @@ function Navbar() {
 
         {/* Menu desktop */}
         <div className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
-            <button
-              key={l.id}
-              onClick={() => goTo(l.id)}
-              className="text-sm text-ink-soft transition hover:text-gold"
-            >
-              {l.label}
-            </button>
-          ))}
+          {links.map((l) =>
+            l.to ? (
+              <Link
+                key={l.to}
+                to={l.to}
+                className="text-sm text-ink-soft transition hover:text-gold"
+              >
+                {l.label}
+              </Link>
+            ) : (
+              <button
+                key={l.id}
+                onClick={() => goTo(l.id)}
+                className="text-sm text-ink-soft transition hover:text-gold"
+              >
+                {l.label}
+              </button>
+            ),
+          )}
           <button
             onClick={() => goTo('kontakt')}
             className="rounded-lg bg-gold px-5 py-2 text-sm font-semibold text-white transition hover:bg-gold-dark"
@@ -109,15 +122,26 @@ function Navbar() {
               transition={{ delay: 0.05 }}
               className="flex flex-col gap-2 px-6 pt-8"
             >
-              {links.map((l) => (
-                <button
-                  key={l.id}
-                  onClick={() => goTo(l.id)}
-                  className="border-b border-surface-border py-4 text-left text-xl font-medium text-ink"
-                >
-                  {l.label}
-                </button>
-              ))}
+              {links.map((l) =>
+                l.to ? (
+                  <Link
+                    key={l.to}
+                    to={l.to}
+                    onClick={() => setOpen(false)}
+                    className="border-b border-surface-border py-4 text-left text-xl font-medium text-ink"
+                  >
+                    {l.label}
+                  </Link>
+                ) : (
+                  <button
+                    key={l.id}
+                    onClick={() => goTo(l.id)}
+                    className="border-b border-surface-border py-4 text-left text-xl font-medium text-ink"
+                  >
+                    {l.label}
+                  </button>
+                ),
+              )}
               <button
                 onClick={() => goTo('kontakt')}
                 className="mt-6 rounded-lg bg-gold px-7 py-3 text-center font-semibold text-white"
