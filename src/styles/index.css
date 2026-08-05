@@ -119,6 +119,10 @@
   .post-figure svg {
     @apply block h-auto w-full min-w-[520px] text-ink-soft;
   }
+  /* UWAGA przy pisaniu wpisów: wewnątrz <svg> NIE MOŻE być pustych linii. Markdown
+     traktuje pustą linię jako koniec akapitu, przerywa blok HTML i wstrzykuje <p>
+     pomiędzy kształty — rysunek rozpada się wtedy na tekst ułożony pionowo.
+     scripts/build-posts.mjs pilnuje tego i przerywa build, gdyby się to powtórzyło. */
 
   /* Ramka z gotowym promptem do skopiowania. */
   .post-prompt {

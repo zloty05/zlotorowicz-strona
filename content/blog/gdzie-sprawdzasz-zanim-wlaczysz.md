@@ -126,9 +126,8 @@ Do tego dochodzi trzeci element: **gałąź**. To równoległa wersja projektu �
 <text x="14" y="20" font-size="12" font-weight="700" fill="currentColor">KTÓRA WERSJA KODU</text>
 <text x="252" y="20" font-size="12" font-weight="700" fill="currentColor">CO WIDZI UŻYTKOWNIK</text>
 <text x="500" y="20" font-size="12" font-weight="700" fill="currentColor">GDZIE SĄ DANE</text>
-
 <text x="14" y="52" font-size="11.5" font-weight="700" fill="currentColor" opacity=".55">1 · TYLKO U MNIE</text>
-<rect x="14" y="62" width="212" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="14" y="62" width="212" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <text x="28" y="84" font-size="12.5" fill="currentColor">wersja robocza</text>
 <text x="28" y="102" font-size="11" fill="currentColor" opacity=".62">jeszcze nigdzie nie wysłana</text>
 <line x1="234" y1="89" x2="244" y2="89" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
@@ -139,7 +138,6 @@ Do tego dochodzi trzeci element: **gałąź**. To równoległa wersja projektu �
 <rect x="500" y="62" width="206" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <text x="514" y="84" font-size="12.5" fill="currentColor">baza uruchomiona lokalnie</text>
 <text x="514" y="102" font-size="11" fill="currentColor" opacity=".62">dane wymyślone · można zepsuć</text>
-
 <text x="14" y="150" font-size="11.5" font-weight="700" fill="currentColor" opacity=".55">2 · DO SPRAWDZANIA</text>
 <rect x="14" y="160" width="212" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <text x="28" y="182" font-size="12.5" fill="currentColor" font-weight="600">gałąź „test”</text>
@@ -152,7 +150,6 @@ Do tego dochodzi trzeci element: **gałąź**. To równoległa wersja projektu �
 <rect x="500" y="160" width="206" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
 <text x="514" y="182" font-size="12.5" fill="currentColor">druga baza (Supabase)</text>
 <text x="514" y="200" font-size="11" fill="currentColor" opacity=".62">dane na niby · darmowy plan</text>
-
 <text x="14" y="248" font-size="11.5" font-weight="700" fill="#A07A18">3 · DLA KLIENTÓW</text>
 <rect x="14" y="258" width="212" height="54" rx="7" fill="none" stroke="#C4992A" stroke-width="2"/>
 <text x="28" y="280" font-size="12.5" fill="#A07A18" font-weight="600">gałąź „main”</text>
@@ -165,7 +162,6 @@ Do tego dochodzi trzeci element: **gałąź**. To równoległa wersja projektu �
 <rect x="500" y="258" width="206" height="54" rx="7" fill="none" stroke="#C4992A" stroke-width="2"/>
 <text x="514" y="280" font-size="12.5" fill="#A07A18" font-weight="600">baza główna (Supabase)</text>
 <text x="514" y="298" font-size="11" fill="currentColor" opacity=".62">prawdziwe słowniki · nietykalna</text>
-
 <line x1="14" y1="326" x2="706" y2="326" stroke="currentColor" stroke-width="1" opacity=".18"/>
 <text x="14" y="346" font-size="12" fill="currentColor" opacity=".72">Poziomy nigdy się nie krzyżują: strona testowa nie ma jak sięgnąć do bazy klientów.</text>
 </svg>

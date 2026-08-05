@@ -127,6 +127,21 @@ for (const file of files) {
   }
   seen.set(data.slug, file)
 
+  const html = md.render(content)
+
+  // Pusta linia wewnątrz <svg> kończy dla Markdowna blok HTML — parser wstrzykuje
+  // wtedy <p> pomiędzy kształty i rysunek rozpada się na tekst ułożony pionowo.
+  // Objaw jest mylący (schemat „znika", choć markup wygląda poprawnie), więc lepiej
+  // zatrzymać build z konkretną instrukcją, niż wypuścić rozsypany schemat.
+  for (const svg of html.match(/<svg[\s\S]*?<\/svg>/g) ?? []) {
+    if (svg.includes('<p>')) {
+      throw new Error(
+        `[${file}] Markdown wstrzyknął <p> do wnętrza <svg> — usuń puste linie ` +
+          `między elementami rysunku (wewnątrz <svg> nie może być pustych linii).`,
+      )
+    }
+  }
+
   posts.push({
     slug: data.slug,
     title: data.title,
@@ -136,7 +151,7 @@ for (const file of files) {
     lead: data.lead.trim(),
     excerpt: data.excerpt.trim(),
     readingTime: readingTime(content),
-    html: md.render(content),
+    html,
   })
 }
 
