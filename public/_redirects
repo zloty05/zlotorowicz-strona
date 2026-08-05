@@ -1,0 +1,7 @@
+# Przekierowania Cloudflare Pages. Format: <źródło> <cel> <kod>
+#
+# Wpis o środowiskach był krótko opublikowany pod pierwotnym slugiem, zanim treść
+# została przepisana pod nowym adresem. 301 (trwałe) przenosi ewentualne linki
+# i pozycję w wyszukiwarce na nowy adres zamiast zostawiać 404.
+/blog/slownik-i-srodowiska/ /blog/gdzie-sprawdzasz-zanim-wlaczysz/ 301
+/blog/slownik-i-srodowiska  /blog/gdzie-sprawdzasz-zanim-wlaczysz/ 301

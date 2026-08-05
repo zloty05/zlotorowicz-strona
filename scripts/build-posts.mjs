@@ -24,7 +24,11 @@ const { projects } = await import(
 const projectSlugs = new Set(projects.map((p) => p.slug))
 
 const md = new MarkdownIt({
-  html: false, // treść pochodzi z repo, ale surowy HTML w .md i tak nie jest nam potrzebny
+  // Surowy HTML jest włączony, bo wpisy zawierają schematy rysowane inline w SVG
+  // (<figure><svg>…). Markdown sam tego nie potrafi, a schemat obok tekstu tłumaczy
+  // mechanizm lepiej niż akapit. Bezpieczne: źródłem są pliki z tego repo, nie input
+  // użytkownika — ta sama zasada, na której stoi dangerouslySetInnerHTML w BlogPost.jsx.
+  html: true,
   linkify: true,
   typographer: false, // polskie cudzysłowy „" wpisujemy wprost, bez automatycznej zamiany
 })

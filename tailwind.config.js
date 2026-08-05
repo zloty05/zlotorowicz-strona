@@ -79,6 +79,22 @@ export default {
               color: 'inherit',
               fontWeight: '400',
             },
+            // Schematy rysowane inline w SVG (patrz scripts/build-posts.mjs). `currentColor`
+            // wewnątrz rysunku dziedziczy kolor tekstu, więc schemat trzyma paletę strony.
+            figure: { marginTop: '2rem', marginBottom: '2rem' },
+            'figure svg': {
+              display: 'block',
+              width: '100%',
+              height: 'auto',
+              color: theme('colors.ink.soft'),
+            },
+            figcaption: {
+              marginTop: '0.75rem',
+              fontSize: '0.875rem',
+              lineHeight: '1.6',
+              color: theme('colors.ink.faint'),
+              textAlign: 'left',
+            },
           },
         },
       }),

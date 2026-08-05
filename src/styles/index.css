@@ -101,3 +101,41 @@
     @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-surface;
   }
 }
+
+@layer components {
+  /* Elementy używane w treści wpisów bloga (content/blog/*.md). Markdown nie zna klas
+     Tailwinda, więc wpisy odwołują się do tych nazw, a definicje żyją tutaj — dzięki
+     temu zmiana wyglądu jest w jednym miejscu, nie w każdym pliku .md. */
+
+  /* Schemat na całą szerokość — szerszy niż kolumna tekstu, bo rysunki mają
+     poziomy układ i w 68ch robiłyby się nieczytelne. */
+  .post-figure {
+    @apply my-9 -mx-1 sm:mx-0;
+  }
+  /* Wąskie ekrany: rysunek przewija się w swoim kontenerze, strona nie jedzie w bok. */
+  .post-figure > .scroll-x {
+    @apply overflow-x-auto;
+  }
+  .post-figure svg {
+    @apply block h-auto w-full min-w-[520px] text-ink-soft;
+  }
+
+  /* Ramka z gotowym promptem do skopiowania. */
+  .post-prompt {
+    @apply my-9 overflow-hidden rounded-lg border border-surface-border bg-surface-card;
+  }
+  .post-prompt > .head {
+    @apply flex items-center gap-2 border-b border-gold/20 bg-gold-subtle px-5 py-3
+           text-xs font-bold uppercase tracking-widest text-gold-dark;
+  }
+  .post-prompt > .body {
+    @apply px-5 py-5;
+  }
+  /* Nadpisuje `prose pre` — wewnątrz ramki blok kodu nie potrzebuje własnego marginesu. */
+  .post-prompt > .body > pre {
+    @apply my-0;
+  }
+  .post-prompt .note {
+    @apply mt-4 text-sm leading-relaxed text-ink-muted;
+  }
+}

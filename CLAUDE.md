@@ -130,6 +130,7 @@ public/
   photo-kacper.jpg zdjęcie do „O mnie" (~108 KB, 3:4) — About.jsx pokazuje je, z fallbackiem do placeholdera
   robots.txt       Allow: / + wskazanie sitemapy
   _routes.json     {"include":["/api/*"]} — tylko API uruchamia Functions; reszta = SPA
+  _redirects       przekierowania 301 (m.in. po zmianie sluga wpisu bloga)
 scripts/
   build-og-image.mjs  renderuje og-image.svg → og-image.png (sharp + osadzony DM Sans woff2)
   build-posts.mjs     content/blog/*.md → src/data/posts.generated.js (+ twarda walidacja)
@@ -173,7 +174,7 @@ ale H1 strony listy to **„Jak to budowałem"** (świadomy wyróżnik).
 
 ```yaml
 ---
-slug: slownik-i-srodowiska      # kebab-case, bez polskich znaków; wyznacza URL
+slug: gdzie-sprawdzasz-zanim-wlaczysz   # kebab-case, bez polskich znaków; wyznacza URL
 title: Pełny tytuł wpisu
 date: '2026-08-05'              # YYYY-MM-DD, W CUDZYSŁOWIE (bez niego YAML da obiekt Date)
 tags: [Supabase, Migracje]      # opcjonalne; zasilają filtr na /blog
@@ -210,10 +211,31 @@ Konsekwencja: `npm run posts` musi iść pierwsze w łańcuchu builda.
 Gdyby kiedyś potrzebne były interaktywne komponenty w treści (MDX), wymiana dotyczy
 tylko renderera w `build-posts.mjs` — trasy, komponenty i SEO zostają nietknięte.
 
+### Schematy i ramki w treści wpisu
+
+`markdown-it` ma włączone `html: true`, więc w `.md` można wstawiać gotowy HTML.
+Klasy są zdefiniowane raz w `src/styles/index.css` (`@layer components`) — wpisy
+odwołują się do nazw, nie do klas Tailwinda:
+
+- **`<figure class="post-figure">`** + `<div class="scroll-x">` + inline `<svg>` — schemat.
+  W SVG używaj `currentColor` (dziedziczy kolor tekstu) i `#C4992A` / `#B4453A` tylko
+  tam, gdzie kolor niesie znaczenie. Wymagane `role="img"` i `aria-label` opisujący,
+  co rysunek pokazuje. `min-w` w CSS + `scroll-x` sprawiają, że na mobile schemat
+  przewija się w swoim kontenerze, a nie rozpycha strony.
+- **`<div class="post-prompt">`** z `<div class="head">` i `<div class="body">` —
+  ramka z gotowym promptem do skopiowania.
+
+Uwaga na `id` w SVG (np. `<marker id="ar">`): są globalne w obrębie strony. Gdy jeden
+wpis ma kilka schematów, definiuj `<defs>` raz w pierwszym i odwołuj się do tych samych
+identyfikatorów w kolejnych — dokładnie tak jest w istniejącym wpisie.
+
 ### Uwagi implementacyjne
 
 - Treść wpisu renderuje `dangerouslySetInnerHTML` w `BlogPost.jsx`. Bezpieczne:
-  źródłem są pliki z repo, nie input użytkownika.
+  źródłem są pliki z repo, nie input użytkownika. Z tego samego powodu `markdown-it`
+  może mieć `html: true`.
+- Zmiana sluga opublikowanego wpisu = martwy link. Dopisz przekierowanie 301
+  w `public/_redirects` (oba warianty: ze ukośnikiem i bez).
 - Klasa `prose prose-brand` — wariant skonfigurowany w `tailwind.config.js` na tokenach
   marki (ink/gold/surface), żeby wpis nie wyglądał jak obca wyspa.
 - `formatDatePl()` w `src/lib/seo.js` ma ręczną tablicę miesięcy zamiast
@@ -319,7 +341,8 @@ nie jest zmyślona.
   /portfolio, 6× projekt, /blog, 1× wpis). Po deployu warto zgłosić sitemapę w Google
   Search Console i odświeżyć cache w LinkedIn Post Inspector.
 - ✅ Blog (`/blog`, `/blog/:slug`) — wpisy w Markdown, prerenderowane, z kanałem RSS
-  (`/rss.xml`) i JSON-LD `BlogPosting`. Pierwszy wpis: `slownik-i-srodowiska`.
+  (`/rss.xml`) i JSON-LD `BlogPosting`. Pierwszy wpis: `gdzie-sprawdzasz-zanim-wlaczysz`
+  (ze schematami SVG w treści).
   Szczegóły i kontrakt frontmattera w sekcji „Blog" wyżej.
 
 ---
