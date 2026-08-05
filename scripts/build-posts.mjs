@@ -87,7 +87,18 @@ function validate(data, file) {
 }
 
 // ~200 słów na minutę — próg czytania tekstu technicznego po polsku.
-const readingTime = (text) => Math.max(1, Math.round(text.trim().split(/\s+/).length / 200))
+//
+// Wycinamy bloki HTML (schematy SVG, ramki promptu) ZANIM policzymy słowa: współrzędne
+// i atrybuty rysunku to setki „słów", których nikt nie czyta, a bez tego czas czytania
+// wychodzi kilkukrotnie zawyżony. Podpisy pod schematami też znikają — to kilka sekund,
+// a próba ich zachowania wymagałaby parsera HTML dla marginalnego zysku.
+const readingTime = (markdown) => {
+  const prose = markdown
+    .replace(/<[a-z][\s\S]*?<\/[a-z][a-z0-9]*>/gi, ' ') // bloki HTML z zamknięciem
+    .replace(/<[^>]+>/g, ' ') // pojedyncze znaczniki
+    .trim()
+  return Math.max(1, Math.round(prose.split(/\s+/).length / 200))
+}
 
 if (!existsSync(contentDir)) {
   throw new Error(

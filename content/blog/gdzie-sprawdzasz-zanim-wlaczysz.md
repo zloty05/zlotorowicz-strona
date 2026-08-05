@@ -79,7 +79,7 @@ Rozwiązanie brzmi banalnie: zamiast jednego miejsca — trzy. Każde ma inne za
 - **Kopia testowa.** Osobne miejsce urządzone tak samo jak to prawdziwe, ale z danymi na niby. Tu sprawdzam, czy zmiana zachowa się tak samo w warunkach zbliżonych do rzeczywistych.
 - **To, z czego korzystają klienci.** Tu trafia wyłącznie coś, co przeszło dwa poprzednie etapy.
 
-Sens jest jeden: **zmiana ma szansę zawieść w miejscu, gdzie nic to nie kosztuje**. Nie chodzi o to, żeby się nie mylić. Chodzi o to, żeby pomyłka spotkała mnie, a nie klienta.
+Sens jest jeden: **zmiana ma szansę zawieść w miejscu, gdzie nic to nie kosztuje**. Nie chodzi o to, żeby się nie mylić. Chodzi o to, żeby pomyłka spotkała mnie, a nie klienta. U mnie zbudowanie tego zajęło część jednego dnia i nie wiązało się z dodatkowymi opłatami — druga baza mieści się w darmowym planie.
 
 <figure class="post-figure">
 <div class="scroll-x">
@@ -118,42 +118,59 @@ Powyższe schematy są celowo uproszczone. Poniżej to samo, ale z prawdziwymi n
 
 Aplikacja składa się z dwóch części, które łączą się w parę. Pierwsza to **strona**, którą widzi użytkownik. Druga to **baza danych** — magazyn, w którym trzymane są słowniki, konta i tłumaczenia. Sztuka polega na tym, żeby strona testowa łączyła się z bazą testową, a nigdy z prawdziwą.
 
+Do tego dochodzi trzeci element: **gałąź**. To równoległa wersja projektu — ten sam kod, ale rozwijany osobno, tak jak dwie kopie tego samego dokumentu, w których pracuje się niezależnie. Wysłanie zmiany do gałęzi `test` automatycznie odświeża stronę testową, a do `main` — tę, z której korzystają klienci. Dzięki temu **nie ma czegoś takiego jak „ręczne wgrywanie na serwer"**, a więc nie ma też okazji, żeby wgrać coś nie tam, gdzie trzeba.
+
 <figure class="post-figure">
 <div class="scroll-x">
-<svg viewBox="0 0 720 340" role="img" aria-label="Trzy pary: strona lokalna z bazą lokalną, strona testowa pod adresem test z bazą testową, strona produkcyjna z bazą produkcyjną. Aplikacja rozpoznaje po adresie, z którą bazą się połączyć.">
-<text x="14" y="20" font-size="12.5" font-weight="700" fill="currentColor">CO WIDZI UŻYTKOWNIK</text>
-<text x="404" y="20" font-size="12.5" font-weight="700" fill="currentColor">GDZIE SĄ DANE</text>
+<svg viewBox="0 0 720 356" role="img" aria-label="Trzy poziomy: gałąź kodu, adres strony i baza danych. Gałąź test odświeża stronę testową połączoną z bazą testową Supabase, gałąź main odświeża stronę produkcyjną połączoną z bazą główną, a praca na komputerze korzysta z bazy uruchomionej lokalnie.">
+<text x="14" y="20" font-size="12" font-weight="700" fill="currentColor">KTÓRA WERSJA KODU</text>
+<text x="252" y="20" font-size="12" font-weight="700" fill="currentColor">CO WIDZI UŻYTKOWNIK</text>
+<text x="500" y="20" font-size="12" font-weight="700" fill="currentColor">GDZIE SĄ DANE</text>
+
 <text x="14" y="52" font-size="11.5" font-weight="700" fill="currentColor" opacity=".55">1 · TYLKO U MNIE</text>
-<rect x="14" y="62" width="270" height="52" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="30" y="84" font-size="13" fill="currentColor">Strona na moim komputerze</text>
-<text x="30" y="102" font-size="11.5" fill="currentColor" opacity=".62">niedostępna z internetu</text>
-<line x1="292" y1="88" x2="396" y2="88" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="344" y="80" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">łączy się z</text>
-<rect x="404" y="62" width="302" height="52" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="420" y="84" font-size="13" fill="currentColor">Baza na moim komputerze</text>
-<text x="420" y="102" font-size="11.5" fill="currentColor" opacity=".62">dane wymyślone · można zepsuć wszystko</text>
-<text x="14" y="146" font-size="11.5" font-weight="700" fill="currentColor" opacity=".55">2 · DO SPRAWDZANIA</text>
-<rect x="14" y="156" width="270" height="52" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="30" y="178" font-size="13" fill="currentColor">test.translatescorm.com</text>
-<text x="30" y="196" font-size="11.5" fill="currentColor" opacity=".62">osobny adres, ta sama strona</text>
-<line x1="292" y1="182" x2="396" y2="182" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="344" y="174" font-size="11" text-anchor="middle" fill="currentColor" opacity=".6">łączy się z</text>
-<rect x="404" y="156" width="302" height="52" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<text x="420" y="178" font-size="13" fill="currentColor">Druga baza (Supabase)</text>
-<text x="420" y="196" font-size="11.5" fill="currentColor" opacity=".62">dane na niby · osobne konto, darmowy plan</text>
-<text x="14" y="240" font-size="11.5" font-weight="700" fill="#A07A18">3 · DLA KLIENTÓW</text>
-<rect x="14" y="250" width="270" height="52" rx="7" fill="none" stroke="#C4992A" stroke-width="2"/>
-<text x="30" y="272" font-size="13" fill="#A07A18" font-weight="600">translatescorm.com</text>
-<text x="30" y="290" font-size="11.5" fill="currentColor" opacity=".62">adres, który znają klienci</text>
-<line x1="292" y1="276" x2="396" y2="276" stroke="#C4992A" stroke-width="2" marker-end="url(#ar-g)"/>
-<text x="344" y="268" font-size="11" text-anchor="middle" fill="#A07A18" opacity=".8">łączy się z</text>
-<rect x="404" y="250" width="302" height="52" rx="7" fill="none" stroke="#C4992A" stroke-width="2"/>
-<text x="420" y="272" font-size="13" fill="#A07A18" font-weight="600">Baza główna (Supabase)</text>
-<text x="420" y="290" font-size="11.5" fill="currentColor" opacity=".62">prawdziwe słowniki i konta · nietykalna</text>
-<text x="14" y="330" font-size="12" fill="currentColor" opacity=".72">Pary nigdy się nie krzyżują: strona testowa nie ma jak sięgnąć do bazy klientów.</text>
+<rect x="14" y="62" width="212" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="28" y="84" font-size="12.5" fill="currentColor">wersja robocza</text>
+<text x="28" y="102" font-size="11" fill="currentColor" opacity=".62">jeszcze nigdzie nie wysłana</text>
+<line x1="234" y1="89" x2="244" y2="89" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="252" y="62" width="212" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="266" y="84" font-size="12.5" fill="currentColor">strona na moim komputerze</text>
+<text x="266" y="102" font-size="11" fill="currentColor" opacity=".62">niedostępna z internetu</text>
+<line x1="472" y1="89" x2="492" y2="89" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="500" y="62" width="206" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="514" y="84" font-size="12.5" fill="currentColor">baza uruchomiona lokalnie</text>
+<text x="514" y="102" font-size="11" fill="currentColor" opacity=".62">dane wymyślone · można zepsuć</text>
+
+<text x="14" y="150" font-size="11.5" font-weight="700" fill="currentColor" opacity=".55">2 · DO SPRAWDZANIA</text>
+<rect x="14" y="160" width="212" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="28" y="182" font-size="12.5" fill="currentColor" font-weight="600">gałąź „test”</text>
+<text x="28" y="200" font-size="11" fill="currentColor" opacity=".62">wysłanie zmiany = odświeżenie</text>
+<line x1="234" y1="187" x2="244" y2="187" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="252" y="160" width="212" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="266" y="182" font-size="12.5" fill="currentColor">test.translatescorm.com</text>
+<text x="266" y="200" font-size="11" fill="currentColor" opacity=".62">osobny adres, ta sama strona</text>
+<line x1="472" y1="187" x2="492" y2="187" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="500" y="160" width="206" height="54" rx="7" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="514" y="182" font-size="12.5" fill="currentColor">druga baza (Supabase)</text>
+<text x="514" y="200" font-size="11" fill="currentColor" opacity=".62">dane na niby · darmowy plan</text>
+
+<text x="14" y="248" font-size="11.5" font-weight="700" fill="#A07A18">3 · DLA KLIENTÓW</text>
+<rect x="14" y="258" width="212" height="54" rx="7" fill="none" stroke="#C4992A" stroke-width="2"/>
+<text x="28" y="280" font-size="12.5" fill="#A07A18" font-weight="600">gałąź „main”</text>
+<text x="28" y="298" font-size="11" fill="currentColor" opacity=".62">tu trafia tylko sprawdzone</text>
+<line x1="234" y1="285" x2="244" y2="285" stroke="#C4992A" stroke-width="2" marker-end="url(#ar-g)"/>
+<rect x="252" y="258" width="212" height="54" rx="7" fill="none" stroke="#C4992A" stroke-width="2"/>
+<text x="266" y="280" font-size="12.5" fill="#A07A18" font-weight="600">translatescorm.com</text>
+<text x="266" y="298" font-size="11" fill="currentColor" opacity=".62">adres, który znają klienci</text>
+<line x1="472" y1="285" x2="492" y2="285" stroke="#C4992A" stroke-width="2" marker-end="url(#ar-g)"/>
+<rect x="500" y="258" width="206" height="54" rx="7" fill="none" stroke="#C4992A" stroke-width="2"/>
+<text x="514" y="280" font-size="12.5" fill="#A07A18" font-weight="600">baza główna (Supabase)</text>
+<text x="514" y="298" font-size="11" fill="currentColor" opacity=".62">prawdziwe słowniki · nietykalna</text>
+
+<line x1="14" y1="326" x2="706" y2="326" stroke="currentColor" stroke-width="1" opacity=".18"/>
+<text x="14" y="346" font-size="12" fill="currentColor" opacity=".72">Poziomy nigdy się nie krzyżują: strona testowa nie ma jak sięgnąć do bazy klientów.</text>
 </svg>
 </div>
-<figcaption>Aplikacja rozpoznaje po adresie strony, z której bazy ma korzystać. Adres nieznany — na przykład literówka — kieruje do bazy lokalnej, czyli w stronę najbezpieczniejszą. Strona stoi na Cloudflare, bazy na Supabase; obie usługi mają darmowe plany wystarczające do prowadzenia takiego układu.</figcaption>
+<figcaption>Każdy poziom ma własną gałąź kodu, własny adres i własną bazę. Aplikacja rozpoznaje po adresie strony, z której bazy korzystać — adres nieznany, na przykład literówka, kieruje do bazy lokalnej, czyli w stronę najbezpieczniejszą. Strony stoją na Cloudflare, bazy na Supabase; obie usługi mają darmowe plany wystarczające do prowadzenia takiego układu.</figcaption>
 </figure>
 
 ## Dlaczego akurat ten pominięty krok był groźny
@@ -190,14 +207,6 @@ U mnie „ktoś" to byłem ja, pięć minut później. Bez etapu pośredniego ty
 </div>
 <figcaption>Pominięty krok nie daje o sobie znać od razu. Dlatego potrzebne jest miejsce, w którym ktoś spróbuje użyć zmiany, zanim zrobi to klient.</figcaption>
 </figure>
-
-## Czy to nie przesada przy małym projekcie
-
-Uzasadnione pytanie. Odpowiedź: koszt ponosi się raz, a chroni przed czymś, co zdarza się wielokrotnie. U mnie zbudowanie tego zajęło część jednego dnia i nie wiązało się z dodatkowymi opłatami — druga baza mieści się w darmowym planie.
-
-Sam wcześniej tego nie miałem, więc nie napiszę, że to oczywiste. Napiszę raczej tak: **brak takiego układu nie jest widoczny do dnia, w którym coś pójdzie nie tak**. Do tego czasu wszystko wygląda identycznie — i dlatego łatwo o tym nie pomyśleć.
-
-Jest jeszcze druga korzyść, mniej oczywista. Kiedy istnieje miejsce na bezpieczne próby, zmienia się sposób pracy: można sprawdzić pomysł, zamiast go rozważać. Można odpowiedzieć „sprawdziłem" zamiast „powinno działać". To dwa różne poziomy pewności i klient odczuwa różnicę, nawet nie wiedząc, skąd się bierze.
 
 ## O co zapytać osobę, która robi dla Ciebie oprogramowanie
 
