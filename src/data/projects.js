@@ -227,6 +227,44 @@ export const projects = [
     ],
     stack: ['VBA', 'Word Add-in', 'DYMO SDK'],
   },
+  {
+    slug: 'podcast-z-biuletynu',
+    title: 'Podcast z biuletynu technicznego',
+    category: 'AI',
+    badge: 'Komunikacja B2B · AI + synteza mowy',
+    tagline: 'Mailowy biuletyn zamienia się w gotowy do publikacji odcinek podcastu',
+    flagship: false,
+    problem:
+      'Techniczny biuletyn rozsyłany mailem czytała garstka odbiorców, a przygotowanie z niego odcinka podcastu wymagało napisania scenariusza i zebrania dwóch lektorów na nagranie.',
+    solution:
+      'Automatyzacja, która zamienia mailowy biuletyn w odcinek podcastu: przepisuje listę newsów na rozmowę dwóch prowadzących i generuje gotowy plik audio dwoma syntetycznymi głosami, pilnując wierności faktom.',
+    overview:
+      'Ten sam biuletyn, który wcześniej lądował w mailu, staje się odcinkiem podcastu do odsłuchania w drodze. Narzędzie przepisuje suchą listę ogłoszeń na naprzemienny dialog dwóch prowadzących — z zapowiedzią tematów, przejściami i krótkimi reakcjami — a następnie czyta go dwoma syntetycznymi głosami i składa w jeden plik MP3. Zasady redakcyjne są zapisane raz i egzekwowane przy każdym odcinku, więc kolejne wydania brzmią spójnie.',
+    how: [
+      'Wrzucasz plik biuletynu — narzędzie wyciąga z niego listę tematów.',
+      'Każdy temat zostaje przepisany na krótkie, naprzemienne kwestie dwóch prowadzących.',
+      'Automatyczna kontrola sprawdza, czy żaden fakt nie zniknął i czy kwestie trafiły do właściwego głosu.',
+      'Powstaje scenariusz w Wordzie, a na życzenie od razu gotowy plik MP3.',
+    ],
+    features: [
+      'Dialog dwóch prowadzących zamiast czytanej listy',
+      'Zasady redakcyjne pilnowane automatycznie przy każdym odcinku',
+      'Wierność źródłu — ceny, numery i daty przepisywane bez zmian',
+      'Scenariusz do nagrania i wersja audio z jednego materiału',
+      'Długie odcinki dzielone i sklejane automatycznie',
+    ],
+    benefits: [
+      'Ta sama treść dociera też do tych, którzy nie czytają maili',
+      'Nowy odcinek bez pisania scenariusza i bez sesji nagraniowej',
+      'Każde wydanie brzmi tak samo spójnie',
+    ],
+    results: [
+      { label: 'Scenariusz odcinka', before: 'pisany ręcznie', after: 'gotowy z biuletynu' },
+      { label: 'Nagranie', before: 'sesja z lektorami', after: 'plik MP3 z syntezy' },
+      { label: 'Format treści', before: 'tylko mail', after: 'mail + podcast' },
+    ],
+    stack: ['Claude AI', 'ElevenLabs', 'Node.js', 'Python'],
+  },
 ]
 
 export const categories = ['Wszystkie', 'SaaS', 'AI', 'Automatyzacja biurowa']
