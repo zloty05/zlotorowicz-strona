@@ -2,16 +2,26 @@ import { useState } from 'react'
 import { Check, User } from 'lucide-react'
 import Section from '../ui/Section'
 import SectionLabel from '../ui/SectionLabel'
+import { projects, categories } from '../../data/projects'
 
-// Zdjęcie Kacpra: wrzuć plik do public/ pod tą nazwą, a pojawi się automatycznie.
+// Portret 4:5 wykadrowany z oryginału skryptem scripts/build-photo.mjs.
+// Oryginał (photo-kacper.jpg, cała sylwetka) zostaje w public/ — nie jest tu używany.
 // Dopóki pliku nie ma, pokazujemy placeholder (fallback po błędzie ładowania).
-const PHOTO_SRC = '/photo-kacper.jpg'
+const PHOTO_SRC = '/photo-kacper-portret.jpg'
 
 const points = [
   'Rozumiem procesy biznesowe, nie tylko kod',
   'Pracuję bezpośrednio z właścicielem lub osobą decyzyjną',
   'Proponuję tylko to co ma sens ekonomicznie',
   'Mierzę sukces oszczędnością czasu lub pieniędzy',
+]
+
+// Liczby liczone z danych, nie wpisane ręcznie — karta aktualizuje się sama, gdy
+// dodasz projekt do projects.js. Zgodnie z zasadą „nic nie jest zmyślone" (lib/jsonld.js).
+const facts = [
+  { value: String(projects.length), label: 'wdrożonych projektów' },
+  // categories[0] === 'Wszystkie' to etykieta filtra w UI, nie obszar — stąd -1.
+  { value: String(categories.length - 1), label: 'obszary automatyzacji' },
 ]
 
 function About() {
@@ -57,27 +67,45 @@ function About() {
           </ul>
         </div>
 
-        {/* Zdjęcie (desktop) — realne jeśli plik istnieje, inaczej placeholder */}
-        <div className="hidden md:block">
-          {photoOk ? (
-            <img
-              src={PHOTO_SRC}
-              alt="Kacper Złotorowicz — konsultant automatyzacji procesów biznesowych"
-              width="600"
-              height="800"
-              loading="lazy"
-              decoding="async"
-              onError={() => setPhotoOk(false)}
-              className="aspect-[3/4] w-full rounded-lg border border-surface-border object-cover"
+        {/* Zdjęcie + karta faktów. Na mobile idzie NAD tekstem (order-first) i jest
+            zwężone — portret na całą szerokość telefonu zdominowałby sekcję. */}
+        <div className="order-first mx-auto w-full max-w-xs md:order-none md:max-w-none">
+          {/* `relative` kotwiczy złoty blok przesunięty za zdjęciem. */}
+          <div className="relative">
+            <div
+              aria-hidden="true"
+              className="absolute -bottom-3 -right-3 h-full w-full rounded-lg bg-gold-subtle"
             />
-          ) : (
-            <div className="flex aspect-[3/4] items-center justify-center rounded-lg border border-dashed border-surface-border bg-surface-hover text-ink-faint">
-              <div className="text-center">
-                <User size={48} className="mx-auto opacity-40" />
-                <p className="mt-2 text-sm">Zdjęcie wkrótce</p>
+
+            {photoOk ? (
+              <img
+                src={PHOTO_SRC}
+                alt="Kacper Złotorowicz — konsultant automatyzacji procesów biznesowych"
+                width="800"
+                height="1000"
+                loading="lazy"
+                decoding="async"
+                onError={() => setPhotoOk(false)}
+                className="relative z-10 aspect-[4/5] w-full rounded-lg border border-surface-border object-cover"
+              />
+            ) : (
+              <div className="relative z-10 flex aspect-[4/5] items-center justify-center rounded-lg border border-dashed border-surface-border bg-surface-hover text-ink-faint">
+                <div className="text-center">
+                  <User size={48} className="mx-auto opacity-40" />
+                  <p className="mt-2 text-sm">Zdjęcie wkrótce</p>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
+
+          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-t-2 border-surface-border border-t-gold bg-surface-border">
+            {facts.map((f) => (
+              <div key={f.label} className="bg-surface-card px-4 py-4 text-center">
+                <dt className="text-3xl font-bold text-gold">{f.value}</dt>
+                <dd className="mt-1 text-sm leading-snug text-ink-muted">{f.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </Section>

@@ -20,7 +20,8 @@ export const personLd = {
   '@type': 'Person',
   name: SITE_NAME,
   url: `${ORIGIN}/`,
-  image: `${ORIGIN}/photo-kacper.jpg`,
+  // Portret 4:5, nie oryginał z całą sylwetką — Person.image ma pokazywać twarz.
+  image: `${ORIGIN}/photo-kacper-portret.jpg`,
   jobTitle: 'Automatyzacja Procesów Biznesowych',
   description: HOME_DESCRIPTION,
   knowsAbout: [

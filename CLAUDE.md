@@ -112,7 +112,7 @@ src/
   pages/           Home.jsx, Portfolio.jsx, ProjectDetail.jsx (podstrona projektu),
                    Blog.jsx (lista wpisów), BlogPost.jsx (wpis),
                    PrivacyPolicy.jsx (Polityka Prywatności / RODO)
-  data/            projects.js   (6 projektów + lista kategorii)
+  data/            projects.js   (7 projektów + lista kategorii)
                    posts.generated.js  ⚠️ GENEROWANY z content/blog/*.md — nie edytuj
   styles/          index.css     (Tailwind + @font-face DM Sans lokalnie + focus gold + smooth scroll)
   App.jsx          routing: / → Home, /portfolio, /portfolio/:slug, /blog, /blog/:slug,
@@ -128,12 +128,14 @@ public/
   og-image.svg     źródło banera OG (edytuj TO, potem re-render skryptem)
   logo/            warianty logo + bolt (256/512/1024 px)
   fonts/           DM Sans .woff2 (wagi 300–700 × subset latin + latin-ext) — hostowany lokalnie
-  photo-kacper.jpg zdjęcie do „O mnie" (~108 KB, 3:4) — About.jsx pokazuje je, z fallbackiem do placeholdera
+  photo-kacper.jpg zdjęcie źródłowe (~108 KB, 3:4, cała sylwetka) — NIE jest używane w UI, zostaje jako oryginał do przekadrowania
+  photo-kacper-portret.jpg portret 4:5 (~70 KB) pokazywany w „O mnie" i w Person.image (JSON-LD); generowany skryptem, commitowany
   robots.txt       Allow: / + wskazanie sitemapy
   _routes.json     {"include":["/api/*"]} — tylko API uruchamia Functions; reszta = SPA
   _redirects       przekierowania 301 (m.in. po zmianie sluga wpisu bloga)
 scripts/
   build-og-image.mjs  renderuje og-image.svg → og-image.png (sharp + osadzony DM Sans woff2)
+  build-photo.mjs     photo-kacper.jpg → photo-kacper-portret.jpg (kadr 4:5; jednorazowo, POZA `npm run build`)
   build-posts.mjs     content/blog/*.md → src/data/posts.generated.js (+ twarda walidacja)
   build-sitemap.mjs   generuje dist/sitemap.xml z tras w src/lib/routes.js
   build-rss.mjs       generuje dist/rss.xml z wpisów bloga
@@ -144,6 +146,8 @@ index.html         lang=pl, meta/OG/Twitter/canonical (font przez @font-face w s
 **Grafiki generowane:** po edycji `public/og-image.svg` uruchom
 `NODE_OPTIONS="--use-system-ca" node scripts/build-og-image.mjs`.
 `favicon.svg` jest wektorowy — serwowany bez renderu.
+Po wymianie zdjęcia źródłowego: `npm run photo` (stałe `CROP` w skrypcie są dobrane
+pod konkretne zdjęcie — przy nowym pliku trzeba je dobrać od nowa i obejrzeć wynik).
 
 **Pliki generowane przy buildzie** (nie edytować ręcznie): `src/data/posts.generated.js`,
 `dist/sitemap.xml`, `dist/rss.xml`. Sitemapa i RSS powstają z `src/lib/routes.js` oraz
@@ -323,9 +327,13 @@ tworzy rekordy DNS, czego API z tokenem OAuth wranglera NIE robi — brak `dns_r
 
 ## Dane projektów — src/data/projects.js
 
-6 realizacji (slug): `translatescorm` (flagship, SaaS), `meterbill` (SaaS),
-`draft-generator` (AI), `ksiega-kancelaryjna` (AI), `konfigurator-wago` (Automatyzacja
-biurowa), `etykiety-dymo` (Automatyzacja biurowa). Strona /portfolio filtruje po `category`.
+7 realizacji (slug): `translatescorm` (flagship, SaaS), `meterbill` (SaaS),
+`draft-generator` (AI), `ksiega-kancelaryjna` (AI), `podcast-z-biuletynu` (AI),
+`konfigurator-wago` (Automatyzacja biurowa), `etykiety-dymo` (Automatyzacja biurowa).
+Strona /portfolio filtruje po `category`.
+
+⚠️ Sekcja „O mnie" liczy `projects.length` do karty faktów — po dodaniu projektu
+liczba na stronie głównej zmienia się sama. Nie hardkoduj jej nigdzie.
 
 Schemat projektu zasila **kartę** i **podstronę** `/portfolio/:slug`:
 - Pola karty (`ui/ProjectCard.jsx`): `badge`, `title`, `problem`, `results`, `stack`.
@@ -355,7 +363,9 @@ nie jest zmyślona.
 - ✅ LinkedIn: https://www.linkedin.com/in/kacper-z%C5%82otorowicz-5a68b4159/
 - ✅ Domena zlotorowicz.com live + zweryfikowana w Resend
 - ✅ Backend formularza działa (maile dochodzą)
-- ✅ Zdjęcie w „O mnie" (`public/photo-kacper.jpg`)
+- ✅ Zdjęcie w „O mnie" — portret 4:5 (`public/photo-kacper-portret.jpg`) w karcie ze
+  złotym offsetem, widoczny TAKŻE na mobile (nad tekstem). Pod nim karta faktów
+  z liczbami liczonymi z `projects.js` (nic nie jest hardkodowane).
 - ✅ Polityka Prywatności (RODO) — podstrona `/polityka-prywatnosci`
   (`src/pages/PrivacyPolicy.jsx`), podlinkowana w stopce + nota przy formularzu.
   Administrator: osoba prywatna (Kacper Złotorowicz, kontakt e-mail, bez NIP/adresu).
