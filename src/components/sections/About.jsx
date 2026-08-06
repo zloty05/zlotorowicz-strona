@@ -29,9 +29,10 @@ function About() {
 
           <div className="mt-6 space-y-4 text-base text-ink-soft">
             <p>
-              Przez lata pracowałem z oprogramowaniem, automatyką przemysłową i ludźmi
-              w środowiskach gdzie liczy się niezawodność i precyzja. Nauczyłem się jednej
-              rzeczy: zanim zaproponuję rozwiązanie, muszę naprawdę zrozumieć problem.
+              Przez lata pracowałem z oprogramowaniem, automatyką przemysłową i ludźmi —
+              w środowiskach, gdzie awaria kosztuje realne pieniądze, a „prawie działa"
+              nie jest odpowiedzią. Stamtąd mam nawyk, który przenoszę do każdego projektu:
+              najpierw rozumiem, jak praca wygląda naprawdę, dopiero potem sięgam po narzędzia.
             </p>
             <p>
               Dziś technologia pozwala automatyzować powtarzalne zadania w każdym biznesie —

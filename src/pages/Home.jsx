@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Hero from '../components/sections/Hero'
+import About from '../components/sections/About'
 import Services from '../components/sections/Services'
 import Process from '../components/sections/Process'
 import CaseStudies from '../components/sections/CaseStudies'
-import About from '../components/sections/About'
 import Contact from '../components/sections/Contact'
 import Seo from '../components/Seo'
 import { SITE_NAME, HOME_DESCRIPTION } from '../lib/seo'
@@ -32,10 +32,10 @@ function Home() {
         jsonLd={personLd}
       />
       <Hero />
+      <About />
       <Services />
       <Process />
       <CaseStudies />
-      <About />
       <Contact />
     </main>
   )

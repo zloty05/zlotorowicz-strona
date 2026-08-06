@@ -5,12 +5,13 @@ import { Menu, X } from 'lucide-react'
 import Bolt from '../ui/Bolt'
 
 // Dwa rodzaje pozycji menu: `id` = kotwica na stronie głównej (przewijanie),
-// `to` = własna trasa (przejście routerem). Blog jest pierwszą pozycją tego drugiego typu.
+// `to` = własna trasa (przejście routerem) — tak działa Blog.
+// Kotwice idą w kolejności sekcji w Home.jsx; Blog (osobna trasa) po nich, przed Kontaktem.
 const links = [
+  { label: 'O mnie', id: 'o-mnie' },
   { label: 'Usługi', id: 'uslugi' },
   { label: 'Realizacje', id: 'realizacje' },
   { label: 'Blog', to: '/blog' },
-  { label: 'O mnie', id: 'o-mnie' },
   { label: 'Kontakt', id: 'kontakt' },
 ]
 
