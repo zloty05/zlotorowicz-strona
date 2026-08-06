@@ -39,7 +39,7 @@ Język: polski.
 - **Vite 8** + **React 19**
 - **Tailwind CSS 3** (+ `@tailwindcss/typography` — klasa `prose` w treści wpisów bloga)
 - **React Router 7** (SPA, BrowserRouter)
-- **Framer Motion 12** (animacje wejścia sekcji + wykres Hero)
+- **Framer Motion 12** (animacje wejścia sekcji)
 - **React Hook Form 7** (formularz kontaktowy)
 - **Lucide React** (ikony)
 - **markdown-it + gray-matter** (wpisy bloga: Markdown → HTML na etapie builda)
@@ -107,7 +107,8 @@ src/
     sections/      Hero, Services, Process, CaseStudies, About, Contact
     ui/            SectionLabel, Button, Card, Badge, Section (wrapper z animacją),
                    ProjectCard, PostCard (karta wpisu bloga), Bolt (logo),
-                   AutomationChart (wykres Hero)
+                   HeroParticles (animowane tło Hero — canvas),
+                   AutomationChart (wykres; NIE jest już osadzony w Hero)
   pages/           Home.jsx, Portfolio.jsx, ProjectDetail.jsx (podstrona projektu),
                    Blog.jsx (lista wpisów), BlogPost.jsx (wpis),
                    PrivacyPolicy.jsx (Polityka Prywatności / RODO)
@@ -155,6 +156,32 @@ Hero → Services → Process → CaseStudies → About → Contact.
 Każda sekcja ma `id` zgodne z menu: `uslugi`, `realizacje`, `o-mnie`, `kontakt`
 (+ `proces`). Hero = góra strony. Navbar po kliknięciu menu ustawia też hash w URL
 (`/#o-mnie`) przez `history.replaceState` — kopiowalne kotwice.
+
+### Hero — animowane tło (`ui/HeroParticles.jsx`)
+
+Hero jest **jednokolumnowy i wyśrodkowany**, a pod treścią leży canvas z dryfującymi
+punktami łączonymi liniami przy odległości < 120 px. Sekcja Hero jest jedyną, która idzie
+na **pełną szerokość okna** (bez `max-w-5xl` na `<section>`) — kolumna tekstu jest dopiero
+w wewnętrznym `<div>`. Dzięki temu tło sięga krawędzi ekranu.
+
+Warstwy: canvas `z-0` → winieta `z-[1]` → treść `z-10`. Winieta (dwa gradienty w kolorze
+`surface`) wygasza punkty pod nagłówkiem i wtapia dół sekcji w kolejną — to ona utrzymuje
+kontrast H1, więc przy zmianie `dotAlpha` trzeba patrzeć na obie rzeczy naraz.
+
+⚠️ **Ten komponent jest jedynym miejscem w repo, które używa canvas, rAF i observerów.**
+Prerender (`scripts/prerender.mjs`) woła `renderToString` w gołym Node — bez `window`
+i `document`. Dlatego komponent renderuje wyłącznie `<canvas>`, a cała logika siedzi
+w `useEffect` (podczas SSG się nie wykonuje). Nie przenosić niczego z `useEffect` do ciała
+komponentu ani na poziom modułu — build padnie na prerenderze.
+
+Wygląd efektu regulują wyłącznie stałe w obiekcie `CFG` na górze pliku (gęstość, alfa,
+prędkość, próg linii). Wydajność: `IntersectionObserver` zatrzymuje pętlę poza kadrem,
+`ResizeObserver` przelicza wymiary, `visibilitychange` zatrzymuje w tle karty, sąsiedztwo
+liczone siatką przestrzenną (nie każdy-z-każdym), a `prefers-reduced-motion` rysuje jedną
+statyczną klatkę bez uruchamiania pętli. Poniżej 640 px liczba punktów spada o połowę.
+
+`AutomationChart` (wykres „Efekt automatyzacji") **nie jest już używany** — plik zostaje
+w repo, bo decyzja jest odwracalna.
 
 ---
 

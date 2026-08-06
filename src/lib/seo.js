@@ -8,8 +8,9 @@ export const DEFAULT_OG = `${ORIGIN}/og-image.png`
 
 // Opis strony głównej — ten sam tekst trafia do <meta description>, og:description
 // i do JSON-LD Person.
+// Treść musi zostać zgodna z leadem w Hero.jsx — inaczej strona mówi dwoma głosami.
 export const HOME_DESCRIPTION =
-  'Kacper Złotorowicz — Automatyzacja Procesów Biznesowych. Buduję systemy, które przejmują żmudne, powtarzalne zadania w Twojej firmie — szybko, tanio i z użyciem AI tam gdzie to naprawdę ma sens.'
+  'Kacper Złotorowicz — Automatyzacja Procesów Biznesowych. Zaczynam od Twojego procesu, nie od gotowego szablonu. Diagnozuję gdzie ucieka czas, a potem buduję rozwiązanie skrojone dokładnie pod to — z AI tam gdzie to naprawdę ma sens.'
 
 // Skraca opis do limitu snippetu SERP (~160 zn.) — ucina na granicy słowa, żeby nie
 // zostawiać połowy wyrazu, i dokleja wielokropek.
