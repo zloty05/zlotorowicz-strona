@@ -14,6 +14,7 @@
     "rss": "node scripts/build-rss.mjs",
     "og": "node scripts/build-og-image.mjs",
     "photo": "node scripts/build-photo.mjs",
+    "graphics": "node scripts/build-project-images.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

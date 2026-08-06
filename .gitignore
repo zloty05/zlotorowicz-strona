@@ -14,6 +14,11 @@ dist-ssg
 *.local
 *.zip
 
+# Oryginały grafik z generatora (2-3 MB each). Trzymane POZA public/, bo Vite
+# kopiuje public/ do dist/ w całości. Do repo idzie tylko zoptymalizowany WebP
+# z public/projects/. Patrz: npm run graphics
+assets-src/
+
 # Sekrety / zmienne środowiskowe
 .env
 .env.*

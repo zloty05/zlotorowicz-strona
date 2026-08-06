@@ -61,8 +61,20 @@ function ProjectDetail() {
     )
   }
 
-  const { badge, title, tagline, overview, how, features, benefits, results, stack, liveUrl } =
-    project
+  const {
+    badge,
+    title,
+    tagline,
+    overview,
+    how,
+    features,
+    benefits,
+    results,
+    stack,
+    liveUrl,
+    image,
+    imageAlt,
+  } = project
 
   // Wpisy bloga opisujące ten projekt — domyka pętlę portfolio → blog → portfolio.
   const relatedPosts = posts.filter((p) => p.project === project.slug)
@@ -119,6 +131,20 @@ function ProjectDetail() {
           </a>
         )}
       </motion.header>
+
+      {/* Grafika projektu. Bez loading="lazy" — to obrazek nad zgięciem, kandydat
+          na LCP. Tu pełny alt (nie aria-hidden jak na karcie): obrazek stoi
+          samodzielnie, nie ma obok siebie opisu, który by go dublował. */}
+      {image && (
+        <img
+          src={image}
+          alt={imageAlt}
+          width="1280"
+          height="720"
+          decoding="async"
+          className="mt-10 aspect-video w-full rounded-lg border border-surface-border bg-surface object-cover"
+        />
+      )}
 
       {/* O projekcie */}
       <section className="mt-14">

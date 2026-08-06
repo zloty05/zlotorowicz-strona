@@ -130,12 +130,15 @@ public/
   fonts/           DM Sans .woff2 (wagi 300–700 × subset latin + latin-ext) — hostowany lokalnie
   photo-kacper.jpg zdjęcie źródłowe (~108 KB, 3:4, cała sylwetka) — NIE jest używane w UI, zostaje jako oryginał do przekadrowania
   photo-kacper-portret.jpg portret 4:5 (~70 KB) pokazywany w „O mnie" i w Person.image (JSON-LD); generowany skryptem, commitowany
+  projects/       grafiki realizacji (7× .webp, ~20 KB) — izometryczne rendery 16:9 na
+                  kremowym tle; generowane w AI, optymalizowane `npm run graphics`
   robots.txt       Allow: / + wskazanie sitemapy
   _routes.json     {"include":["/api/*"]} — tylko API uruchamia Functions; reszta = SPA
   _redirects       przekierowania 301 (m.in. po zmianie sluga wpisu bloga)
 scripts/
   build-og-image.mjs  renderuje og-image.svg → og-image.png (sharp + osadzony DM Sans woff2)
   build-photo.mjs     photo-kacper.jpg → photo-kacper-portret.jpg (kadr 4:5; jednorazowo, POZA `npm run build`)
+  build-project-images.mjs  assets-src/projects/*.png → public/projects/*.webp (jednorazowo, POZA `npm run build`)
   build-posts.mjs     content/blog/*.md → src/data/posts.generated.js (+ twarda walidacja)
   build-sitemap.mjs   generuje dist/sitemap.xml z tras w src/lib/routes.js
   build-rss.mjs       generuje dist/rss.xml z wpisów bloga
@@ -336,7 +339,8 @@ Strona /portfolio filtruje po `category`.
 liczba na stronie głównej zmienia się sama. Nie hardkoduj jej nigdzie.
 
 Schemat projektu zasila **kartę** i **podstronę** `/portfolio/:slug`:
-- Pola karty (`ui/ProjectCard.jsx`): `badge`, `title`, `problem`, `results`, `stack`.
+- Pola karty (`ui/ProjectCard.jsx`): `badge`, `title`, `problem`, `results`, `stack`,
+  `image?`, `imageAlt?`.
 - Pola podstrony (`pages/ProjectDetail.jsx`): `tagline`, `overview`, `how[]`,
   `features[]`, `benefits[]`, `solution`, opcjonalnie `liveUrl`.
 - `results`: para `{label, before, after}` albo `{label, value}`.
@@ -344,6 +348,26 @@ Schemat projektu zasila **kartę** i **podstronę** `/portfolio/:slug`:
 Cała karta `ProjectCard` jest linkiem do `/portfolio/:slug`. Treść opisów pochodzi
 z realnej dokumentacji projektów (README/CLAUDE.md w katalogu `PROJEKTY KZ 2026`),
 nie jest zmyślona.
+
+### Grafiki realizacji
+
+Każdy projekt ma izometryczny render 16:9 (`image` → `public/projects/<slug>.webp`)
+pokazywany na karcie i w hero podstrony. Styl: kremowe tło `#FAFAF8`, przedmioty
+w odcieniach bieli, złoto `#C4992A` jako **materiał** (nie źródło światła), miękkie
+ciepłe cienie. Jeden–dwa złote elementy na grafikę.
+
+Grafiki powstają w generatorze obrazów wg promptów z **`docs/prompty-grafiki-jasne.md`**
+(tam też style header do nowych sztuk i checklist odrzucania generacji). Pipeline:
+oryginał (~1 MB) → `assets-src/projects/` → `npm run graphics` → `public/projects/*.webp`
+(~20 KB). ⚠️ Oryginały MUSZĄ leżeć poza `public/` — Vite kopiuje `public/` do `dist/`
+w całości, więc trafiłyby do produkcyjnego builda. `assets-src/` jest w `.gitignore`.
+
+Na karcie obrazek jest dekoracyjny (`alt=""` + `aria-hidden`) — tuż obok stoi tytuł
+i opis. W hero podstrony ma pełny `imageAlt`, bo stoi samodzielnie. Karta flagship
+kadruje tę samą grafikę do 8:3; osobny szeroki wariant nie jest potrzebny.
+
+`og:image` i `creativeWorkLd.image` celowo zostają na `DEFAULT_OG` — crawlery
+LinkedIn/Facebook słabo obsługują WebP. Per-projektowe OG wymagałoby eksportu JPG.
 
 ---
 

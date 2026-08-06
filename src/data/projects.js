@@ -1,11 +1,19 @@
 // Dane realizacji. Każdy projekt zasila zarówno kartę (ui/ProjectCard.jsx) jak i
 // dedykowaną podstronę /portfolio/:slug (pages/ProjectDetail.jsx).
 //
-// Pola karty:    badge, title, problem, results, stack
+// Pola karty:    badge, title, problem, results, stack, image?, imageAlt?
 // Pola podstrony: tagline, overview, how[], features[], benefits[], solution, liveUrl?
 //
 // Treść opisów pochodzi z realnej dokumentacji projektów (README/CLAUDE.md), nie jest
 // zmyślona. `results` używa par before→after albo pojedynczej wartości.
+//
+// Grafiki (image/imageAlt) są opcjonalne — projekt bez nich renderuje się normalnie,
+// tylko bez obrazka. To izometryczne rendery 16:9 z public/projects/ (kremowe tło
+// #FAFAF8, złoto jako materiał), generowane w AI wg promptów z
+// docs/prompty-grafiki-jasne.md i optymalizowane do WebP przez `npm run graphics`.
+//
+// Karta flagship na stronie głównej kadruje tę samą grafikę do 8:3 — rendery mają
+// zapas pustego tła, więc osobny szeroki wariant nie jest potrzebny.
 
 export const projects = [
   {
@@ -16,6 +24,9 @@ export const projects = [
     tagline: 'Platforma tłumaczeń kursów e-learning z AI',
     flagship: true,
     liveUrl: 'https://translatescorm.com',
+    image: '/projects/translatescorm.webp',
+    imageAlt:
+      'Grafika: złoty stos dokumentów, od którego rozchodzą się cienkie linie do wachlarza kilkunastu jasnych kopii — jeden kurs w wielu wersjach językowych',
     problem:
       'Tłumaczenie jednego kursu e-learningowego na 8 języków kosztowało 1700 zł i tygodnie pracy z zewnętrznymi tłumaczami.',
     solution:
@@ -54,6 +65,9 @@ export const projects = [
     badge: 'Zarządcy budynków · SaaS',
     tagline: 'Automatyczne rozliczanie prądu między zarządcą a najemcami',
     flagship: false,
+    image: '/projects/meterbill.webp',
+    imageAlt:
+      'Grafika: rząd liczników połączonych złotymi liniami ze złotym gatewayem, z którego wychodzą gotowe faktury',
     problem:
       'Zarządca budynku ręcznie spisywał odczyty liczników, liczył rozliczenie w Excelu i wystawiał faktury — 8–12 godzin pracy miesięcznie na każdy budynek.',
     solution:
@@ -91,6 +105,9 @@ export const projects = [
     badge: 'Zespół szkoleniowy · AI',
     tagline: 'Z surowych materiałów do gotowego draftu kursu w Rise 360',
     flagship: false,
+    image: '/projects/draft-generator.webp',
+    imageAlt:
+      'Grafika: rozrzucone fragmenty materiałów wpadające do złotego sześcianu, z którego wychodzi równy stos uporządkowanych modułów',
     problem:
       'Tworzenie kursu e-learningowego w Articulate Rise 360 było ręcznym, kosztownym procesem — od surowych prezentacji i nagrań do gotowej treści zajmowało zespołowi dni pracy.',
     solution:
@@ -127,6 +144,9 @@ export const projects = [
     badge: 'Kancelaria prawna · AI',
     tagline: 'AI czyta pisma sądowe i sam proponuje gdzie zapisać plik',
     flagship: false,
+    image: '/projects/ksiega-kancelaryjna.webp',
+    imageAlt:
+      'Grafika: dokument prowadzony złotą strzałką wprost do jednej, wysuniętej złotej szuflady w szafie kartotekowej',
     problem:
       'Każde pismo z sądu wymagało ręcznego przepisania danych (sygnatura, sąd, typ pisma) i ręcznego przeniesienia pliku do folderu sprawy.',
     solution:
@@ -162,6 +182,9 @@ export const projects = [
     badge: 'Sprzedaż B2B · Lead generation',
     tagline: 'Interaktywny konfigurator oferty, który zbiera leady do CRM',
     flagship: false,
+    image: '/projects/konfigurator-wago.webp',
+    imageAlt:
+      'Grafika: moduły złożone w zestaw ze złotymi krawędziami, ze złotą strzałką prowadzącą do bazy kontaktów',
     problem:
       'Przygotowanie spersonalizowanej oferty promocyjnej dla klienta wymagało ręcznego składania zestawu i liczenia rabatów, a kontakt do zainteresowanego klienta często ginął.',
     solution:
@@ -199,6 +222,9 @@ export const projects = [
     badge: 'Kancelaria prawna · Word Add-in',
     tagline: 'Zaznacz adres w Wordzie, kliknij raz — etykieta gotowa',
     flagship: false,
+    image: '/projects/etykiety-dymo.webp',
+    imageAlt:
+      'Grafika: dokument z jedną linią podświetloną na złoto, obok drukarka wysuwająca gotową etykietę',
     problem:
       'Wydrukowanie etykiety wysyłkowej wymagało otwarcia osobnego programu DYMO, ręcznego wpisania adresu z pisma i wybrania drukarki.',
     solution:
@@ -234,6 +260,9 @@ export const projects = [
     badge: 'Komunikacja B2B · AI + synteza mowy',
     tagline: 'Mailowy biuletyn zamienia się w gotowy do publikacji odcinek podcastu',
     flagship: false,
+    image: '/projects/podcast-z-biuletynu.webp',
+    imageAlt:
+      'Grafika: koperta, z której wysuwa się dokument przechodzący w dwie splecione złote wstęgi zakończone przyciskiem odtwarzania',
     problem:
       'Techniczny biuletyn rozsyłany mailem czytała garstka odbiorców, a przygotowanie z niego odcinka podcastu wymagało napisania scenariusza i zebrania dwóch lektorów na nagranie.',
     solution:

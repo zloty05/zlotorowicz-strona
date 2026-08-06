@@ -9,7 +9,7 @@ import Badge from './Badge'
 // `as` ustawia poziom nagłówka tytułu karty — domyślnie h3 (karta stoi pod H2
 // sekcji), ale na /portfolio karty są bezpośrednio pod H1, więc dostają h2.
 function ProjectCard({ project, flagship = false, as: TitleTag = 'h3' }) {
-  const { slug, badge, title, problem, results, stack } = project
+  const { slug, badge, title, problem, results, stack, image } = project
 
   return (
     <Link
@@ -22,6 +22,28 @@ function ProjectCard({ project, flagship = false, as: TitleTag = 'h3' }) {
           flagship ? 'border-gold border-t-2 ring-1 ring-gold/30' : ''
         }`}
       >
+        {/* Grafika projektu. Ujemne marginesy neutralizują p-6 z Card — obrazek ma
+            sięgać krawędzi karty, a nie wisieć w środku paddingu. alt="" celowo:
+            tuż obok stoi tytuł i opis, więc czytnik ekranu tylko by je powtórzył.
+            Tło wrappera = kolor tła grafik, żeby przed doładowaniem nie mignął
+            biały prostokąt. Karta flagship jest pełnej szerokości, więc kadruje
+            grafikę do 8:3 — rendery mają zapas pustego tła, więc przycięcie góry
+            i dołu nic nie ucina. */}
+        {image && (
+          <div className="-mx-6 -mt-6 mb-5 overflow-hidden rounded-t-md bg-surface">
+            <img
+              src={image}
+              alt=""
+              aria-hidden="true"
+              width={1280}
+              height={720}
+              loading="lazy"
+              decoding="async"
+              className={`w-full object-cover ${flagship ? 'aspect-[8/3]' : 'aspect-video'}`}
+            />
+          </div>
+        )}
+
         <Badge variant="category" className="self-start">
           {badge}
         </Badge>
