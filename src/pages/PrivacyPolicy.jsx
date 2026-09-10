@@ -7,7 +7,7 @@ import { SITE_NAME } from '../lib/seo'
 
 const EMAIL = 'kacper@zlotorowicz.com'
 // Data ostatniej aktualizacji polityki (ręcznie aktualizuj przy zmianach treści).
-const UPDATED = '9 czerwca 2026'
+const UPDATED = '10 września 2026'
 
 // Reużywalny nagłówek sekcji polityki — eyebrow + H2, spójny z resztą strony.
 function PolicySection({ label, title, children }) {
@@ -69,7 +69,7 @@ function PrivacyPolicy() {
       </PolicySection>
 
       <PolicySection label="Zakres" title="Jakie dane zbieram">
-        <p>Wyłącznie te, które sam podasz w formularzu kontaktowym:</p>
+        <p>Wyłącznie te, które sam podasz w formularzu kontaktowym lub przy rezerwacji terminu:</p>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>imię i nazwisko,</li>
           <li>adres e-mail,</li>
@@ -108,7 +108,10 @@ function PrivacyPolicy() {
           </li>
           <li>
             <strong>Microsoft</strong> — dostawca skrzynki pocztowej (Outlook), na którą trafiają
-            Twoje wiadomości.
+            Twoje wiadomości, oraz systemu rezerwacji terminów (Microsoft Bookings). Rezerwacja
+            odbywa się już na stronie Microsoftu, do której przenosi Cię przycisk „Umów bezpłatną
+            rozmowę" — dane podane w kalendarzu (imię, e-mail, temat spotkania) przetwarzam po to,
+            by przeprowadzić umówioną rozmowę.
           </li>
           <li>
             <strong>Cloudflare</strong> — dostawca hostingu, na którym działa ta strona.
@@ -154,7 +157,9 @@ function PrivacyPolicy() {
           poprawnego działania. <strong>Nie stosuję</strong> narzędzi analitycznych, reklamowych ani
           śledzących — nie profiluję Cię i nie buduję na Twój temat żadnych statystyk. Czcionki są
           serwowane bezpośrednio z tej strony, więc Twoje dane nie są przy tym przekazywane do
-          zewnętrznych dostawców.
+          zewnętrznych dostawców. Kalendarz rezerwacji nie jest osadzony na stronie — dopiero
+          kliknięcie przycisku przenosi Cię do serwisu Microsoft, gdzie obowiązuje polityka
+          prywatności Microsoftu.
         </p>
       </PolicySection>
 

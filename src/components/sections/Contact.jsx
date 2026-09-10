@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { Mail, CheckCircle2, Loader2 } from 'lucide-react'
+import { Mail, CheckCircle2, Loader2, CalendarCheck, ArrowUpRight } from 'lucide-react'
 
 // LinkedIn nie jest już dostępny w lucide-react (usunięto ikony marek) — inline SVG.
 const LinkedinIcon = ({ size = 20 }) => (
@@ -17,6 +17,7 @@ const LinkedinIcon = ({ size = 20 }) => (
 )
 import Section from '../ui/Section'
 import SectionLabel from '../ui/SectionLabel'
+import { bookingLinkProps } from '../../lib/booking'
 
 const EMAIL = 'kacper@zlotorowicz.com'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/kacper-z%C5%82otorowicz-5a68b4159/'
@@ -58,11 +59,42 @@ function Contact() {
       <SectionLabel label="Kontakt" />
       <h2 className="text-3xl font-bold text-ink">Porozmawiajmy o Twoim procesie</h2>
       <p className="mt-4 max-w-2xl text-base text-ink-soft">
-        Opisz mi w kilku zdaniach co robisz ręcznie a wolałbyś żeby działo się samo.
-        Odezwę się w ciągu 24 godzin.
+        Wybierz wygodniejszą drogę: zarezerwuj termin w moim kalendarzu albo opisz
+        proces w formularzu. Tak czy inaczej — odezwę się w ciągu 24 godzin.
       </p>
 
-      <div className="mt-10 grid gap-10 md:grid-cols-[1.5fr_1fr]">
+      {/* Ścieżka pierwsza: rezerwacja terminu (Microsoft Bookings, nowa karta). */}
+      <div className="mt-8 rounded-lg border border-surface-border border-t-2 border-t-gold bg-surface-card p-6 sm:p-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-md bg-gold-subtle text-gold-dark">
+              <CalendarCheck size={22} />
+            </span>
+            <div>
+              <h3 className="text-xl font-semibold text-ink">Umów rozmowę w kalendarzu</h3>
+              <p className="mt-1.5 max-w-md text-base text-ink-soft">
+                30 minut, bezpłatnie i bez zobowiązań. Wybierasz wolny termin, resztę
+                ustalamy na miejscu.
+              </p>
+            </div>
+          </div>
+          <a
+            {...bookingLinkProps}
+            className="inline-flex flex-none items-center justify-center gap-2 rounded-lg bg-gold px-7 py-3 font-semibold text-white transition hover:bg-gold-dark"
+          >
+            Umów bezpłatną rozmowę
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      {/* Ścieżka druga: formularz — dla tych, którzy wolą najpierw napisać. */}
+      <h3 className="mt-12 text-xl font-semibold text-ink">Wolisz najpierw napisać?</h3>
+      <p className="mt-2 max-w-2xl text-base text-ink-soft">
+        Opisz mi w kilku zdaniach, co robisz ręcznie, a wolałbyś, żeby działo się samo.
+      </p>
+
+      <div className="mt-8 grid gap-10 md:grid-cols-[1.5fr_1fr]">
         {/* Formularz / success state */}
         <div>
           {sent ? (

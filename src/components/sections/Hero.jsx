@@ -3,6 +3,7 @@ import SectionLabel from '../ui/SectionLabel'
 import Button from '../ui/Button'
 import HeroParticles from '../ui/HeroParticles'
 import { ssrInitial } from '../../lib/motionSSR'
+import { bookingLinkProps } from '../../lib/booking'
 
 function Hero() {
   const scrollTo = (id) => (e) => {
@@ -57,12 +58,12 @@ function Hero() {
             tam gdzie to naprawdę ma sens.
           </p>
 
+          {/* CTA główne prowadzi wprost do kalendarza (Bookings, nowa karta);
+              sekcja Kontakt z formularzem zostaje jako druga ścieżka. */}
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href="#kontakt" onClick={scrollTo('kontakt')}>
-              Porozmawiajmy o Twoim procesie
-            </Button>
-            <Button variant="secondary" href="#realizacje" onClick={scrollTo('realizacje')}>
-              Zobacz realizacje
+            <Button {...bookingLinkProps}>Umów bezpłatną rozmowę</Button>
+            <Button variant="secondary" href="#kontakt" onClick={scrollTo('kontakt')}>
+              Opisz swój proces
             </Button>
           </div>
         </motion.div>
