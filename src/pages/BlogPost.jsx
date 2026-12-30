@@ -147,7 +147,7 @@ function BlogPost() {
         </p>
         <Link
           to="/#kontakt"
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-gold px-7 py-3 font-semibold text-white transition hover:bg-gold-dark"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-gold px-7 py-3 font-semibold text-ink transition hover:bg-gold-light"
         >
           Porozmawiajmy
           <ArrowRight size={18} />

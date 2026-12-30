@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 function Footer() {
   return (
     <footer className="border-t border-surface-border bg-surface-card">
-      <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-3 px-6 py-8 text-sm text-ink-faint sm:flex-row sm:items-center">
+      <div className="mx-auto flex max-w-page flex-col items-start justify-between gap-3 px-6 py-8 text-sm text-ink-muted sm:flex-row sm:items-center">
         <p>
           © {new Date().getFullYear()} Kacper Złotorowicz · Automatyzacja Procesów Biznesowych
         </p>

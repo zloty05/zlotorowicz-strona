@@ -20,6 +20,10 @@ import sharp from 'sharp'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const srcDir = join(root, 'assets-src', 'projects')
 const outDir = join(root, 'public', 'projects')
+// Lżejsze wersje na czystej bieli dla kafelków strony głównej (białe tło kafelka).
+const tileDir = join(outDir, 'kafle')
+mkdirSync(tileDir, { recursive: true })
+const TILE_WIDTH = 800
 
 // 1280 px: najszersze użycie to karta flagship na stronie głównej (~976 px)
 // — z zapasem na ekrany 2× DPR przy typowej szerokości karty w siatce.
@@ -47,7 +51,7 @@ if (files.length === 0) {
 // kremowym wygląda jak zabrudzenie. Obrazy bez alfy (z generatora) przechodzą bez zmian.
 const SURFACE = [250, 250, 248]
 const SHADOW = [84, 66, 40]
-async function loadSource(path) {
+async function loadSource(path, base = SURFACE) {
   if (!(await sharp(path).metadata()).hasAlpha) return sharp(path)
   const { data, info } = await sharp(path).raw().toBuffer({ resolveWithObject: true })
   const out = Buffer.alloc(info.width * info.height * 3)
@@ -57,10 +61,18 @@ async function loadSource(path) {
     const k = a > 0.98 ? 1 : Math.max(0, (a - 0.03) / 0.97)
     for (let c = 0; c < 3; c++) {
       const color = a > 0.98 ? data[i + c] : Math.max(data[i + c], SHADOW[c])
-      out[o + c] = Math.round(color * k + SURFACE[c] * (1 - k))
+      out[o + c] = Math.round(color * k + base[c] * (1 - k))
     }
   }
   return sharp(out, { raw: { width: info.width, height: info.height, channels: 3 } })
+}
+
+// Obrazy z generatora mają kremowe tło wypalone w pikselach: mierzymy je w rogu
+// i rozjaśniamy kanały tak, żeby tło wyszło równo białe.
+async function loadOnWhite(path) {
+  if ((await sharp(path).metadata()).hasAlpha) return loadSource(path, [255, 255, 255])
+  const { channels } = await sharp(path).extract({ left: 0, top: 0, width: 60, height: 60 }).stats()
+  return sharp(path).linear(channels.slice(0, 3).map((c) => 255 / (c.mean - 0.6)), [0, 0, 0])
 }
 
 for (const file of files) {
@@ -73,6 +85,11 @@ for (const file of files) {
     .resize({ width: TARGET_WIDTH, withoutEnlargement: true })
     .webp({ quality: QUALITY })
     .toFile(out)
+
+  await sharp(await (await loadOnWhite(join(srcDir, file))).png().toBuffer())
+    .resize({ width: TILE_WIDTH, withoutEnlargement: true })
+    .webp({ quality: QUALITY })
+    .toFile(join(tileDir, `${name}.webp`))
 
   const { width, height } = await sharp(out).metadata()
   const kb = (readFileSync(out).length / 1024).toFixed(1)

@@ -1,5 +1,5 @@
-import { useEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useLayoutEffect, useRef } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Check, ExternalLink } from 'lucide-react'
 import SectionLabel from '../components/ui/SectionLabel'
@@ -10,6 +10,7 @@ import { SITE_NAME, clamp, formatDatePl } from '../lib/seo'
 import { creativeWorkLd } from '../lib/jsonld'
 import { projects } from '../data/projects'
 import { posts } from '../data/posts.generated'
+import { domReady, goBackHome } from '../lib/projectTransition'
 
 // Renderuje wartość wyniku: para before→after lub pojedyncza wartość.
 // Logika spójna z ui/ProjectCard.jsx.
@@ -30,9 +31,17 @@ function ProjectDetail() {
   const { slug } = useParams()
   const project = projects.find((p) => p.slug === slug)
 
-  // Wejście na podstronę zaczyna od góry (jak Portfolio.jsx).
-  useEffect(() => {
-    window.scrollTo(0, 0)
+  const navigate = useNavigate()
+  const { state } = useLocation()
+  const heroRef = useRef(null)
+
+  // Wejście na podstronę zaczyna od góry (jak Portfolio.jsx). `instant` i layout effect,
+  // bo przejście z kafelka robi „zdjęcie" strony zaraz po tym renderze. Na grafikę czekamy
+  // najwyżej 200 ms, żeby nie rosło puste pole.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    const decoded = heroRef.current?.decode().catch(() => {})
+    Promise.race([decoded, new Promise((r) => setTimeout(r, 200))]).then(domReady)
   }, [slug])
 
   // Nieistniejący slug — komunikat zamiast pustej strony.
@@ -91,14 +100,25 @@ function ProjectDetail() {
         description={clamp(project.solution)}
         jsonLd={creativeWorkLd(project)}
       />
-      {/* Powrót */}
-      <Link
-        to="/portfolio"
-        className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition hover:text-gold"
-      >
-        <ArrowLeft size={16} />
-        Wszystkie projekty
-      </Link>
+      {/* Powrót: kto przyszedł z kafelka na stronie głównej, wraca dokładnie do niego. */}
+      {state?.fromHome ? (
+        <button
+          type="button"
+          onClick={() => goBackHome(navigate)}
+          className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition hover:text-gold-dark"
+        >
+          <ArrowLeft size={16} />
+          Wróć do realizacji
+        </button>
+      ) : (
+        <Link
+          to="/portfolio"
+          className="inline-flex items-center gap-2 text-sm font-medium text-ink-soft transition hover:text-gold-dark"
+        >
+          <ArrowLeft size={16} />
+          Wszystkie projekty
+        </Link>
+      )}
 
       {/* Hero projektu */}
       <motion.header
@@ -145,6 +165,8 @@ function ProjectDetail() {
           samodzielnie, nie ma obok siebie opisu, który by go dublował. */}
       {image && (
         <img
+          ref={heroRef}
+          style={{ viewTransitionName: 'projekt' }}
           src={image}
           alt={imageAlt}
           width="1280"
@@ -264,7 +286,7 @@ function ProjectDetail() {
         </p>
         <Link
           to="/#kontakt"
-          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-gold px-7 py-3 font-semibold text-white transition hover:bg-gold-dark"
+          className="mt-6 inline-flex items-center gap-2 rounded-lg bg-gold px-7 py-3 font-semibold text-ink transition hover:bg-gold-light"
         >
           Porozmawiajmy
           <ArrowRight size={18} />

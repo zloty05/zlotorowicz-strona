@@ -8,6 +8,8 @@ export default {
       fontFamily: {
         sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
+      // Kolumna strony głównej, nagłówka i stopki: 1120 px treści + 2 × 24 px marginesu.
+      maxWidth: { page: '73rem' },
       colors: {
         gold: {
           DEFAULT: '#C4992A',

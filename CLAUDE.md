@@ -91,10 +91,12 @@ H3 `text-xl font-semibold`, body `text-base text-ink-soft`,
 eyebrow `text-xs tracking-widest uppercase text-gold`.
 
 ### Konwencje UI
-- CTA / przyciski / inputy: `rounded-lg` (zaokrąglone narożniki).
+- CTA / przyciski / inputy: `rounded-lg`. Tekst na złotym przycisku jest **czarny** (biały na #C4992A
+  ma kontrast 2,6:1). Złoty tekst tylko w odcieniu `gold-dark` i tylko duży/pogrubiony (≥ 19 px bold).
 - Karty: `bg-surface-card border border-surface-border rounded-lg border-t-2 border-t-gold`.
-- Odstępy sekcji: `Section` ma `py-12 md:py-16`.
-- Animacja sekcji: `initial {opacity:0,y:24} → whileInView {opacity:1,y:0}`, `once:true`.
+- Strona główna, nagłówek i stopka: `max-w-page` (1120 px treści); podstrony: `max-w-5xl`.
+- Strona główna: jeden motyw ruchu (patrz „Strona główna — układ i ruch”). Bez fade-in na każdej
+  sekcji, bez etykiet wersalikami nad nagłówkami. Podstrony mają dawny styl (`SectionLabel`, karty).
 
 ---
 
@@ -105,9 +107,9 @@ src/
   components/
     layout/        Navbar.jsx, Footer.jsx
     sections/      Hero, Services, Process, CaseStudies, About, Contact
-    ui/            SectionLabel, Button, Card, Badge, Section (wrapper z animacją),
-                   ProjectCard, PostCard (karta wpisu bloga), Bolt (logo),
-                   HeroParticles (animowane tło Hero — canvas),
+    ui/            ProjectTile (kafelek na stronie głównej), HeroGrid (tło Hero — canvas),
+                   Typo (polskie spójniki, „e-learning” bez łamania), Button, Bolt (logo),
+                   ProjectCard, PostCard, SectionLabel, Card, Badge (podstrony),
                    AutomationChart (wykres; NIE jest już osadzony w Hero)
   pages/           Home.jsx, Portfolio.jsx, ProjectDetail.jsx (podstrona projektu),
                    Blog.jsx (lista wpisów), BlogPost.jsx (wpis),
@@ -130,6 +132,7 @@ public/
   fonts/           DM Sans .woff2 (wagi 300–700 × subset latin + latin-ext) — hostowany lokalnie
   photo-kacper.jpg zdjęcie źródłowe (~108 KB, 3:4, cała sylwetka) — NIE jest używane w UI, zostaje jako oryginał do przekadrowania
   photo-kacper-portret.jpg portret 4:5 (~70 KB) pokazywany w „O mnie" i w Person.image (JSON-LD); generowany skryptem, commitowany
+  projects/kafle/ te same grafiki na czystej bieli, 800 px (6–11 KB) — kafelki strony głównej
   projects/       grafiki realizacji (7× .webp, ~20 KB) — izometryczne rendery 16:9 na
                   kremowym tle; generowane w AI, optymalizowane `npm run graphics`
   robots.txt       Allow: / + wskazanie sitemapy
@@ -159,33 +162,36 @@ dopisywać ręcznie. `posts.generated.js` jest commitowany, żeby `npm run dev` 
 bez wcześniejszego builda.
 
 Sekcje strony głównej (kolejność w `Home.jsx`):
-Hero → Services → Process → CaseStudies → About → Contact.
+Hero → CaseStudies → Services → Process → About → Contact.
 Każda sekcja ma `id` zgodne z menu: `uslugi`, `realizacje`, `o-mnie`, `kontakt`
 (+ `proces`). Hero = góra strony. Navbar po kliknięciu menu ustawia też hash w URL
 (`/#o-mnie`) przez `history.replaceState` — kopiowalne kotwice.
 
-### Hero — animowane tło (`ui/HeroParticles.jsx`)
+### Strona główna — układ i ruch
 
-Hero jest **jednokolumnowy i wyśrodkowany**, a pod treścią leży canvas z dryfującymi
-punktami łączonymi liniami przy odległości < 120 px. Sekcja Hero jest jedyną, która idzie
-na **pełną szerokość okna** (bez `max-w-5xl` na `<section>`) — kolumna tekstu jest dopiero
-w wewnętrznym `<div>`. Dzięki temu tło sięga krawędzi ekranu.
+Motyw: **bałagan układa się w porządek**. Trzy miejsca, jedna zasada:
 
-Warstwy: canvas `z-0` → winieta `z-[1]` → treść `z-10`. Winieta (dwa gradienty w kolorze
-`surface`) wygasza punkty pod nagłówkiem i wtapia dół sekcji w kolejną — to ona utrzymuje
-kontrast H1, więc przy zmianie `dotAlpha` trzeba patrzeć na obie rzeczy naraz.
+1. `ui/HeroGrid.jsx` — rozrzucone punkty układają się w siatkę wyrównaną do krawędzi kolumny
+   (tych samych, na których stoją kafelki). Po ok. 5 s pętla się kończy, nic nie działa w tle.
+2. `lib/tileEntrance.js` — kafelki realizacji wchodzą lekko rozrzucone i trafiają na miejsca,
+   potem złota linia przekreśla „przed” i odsłania „po”.
+3. `Process.jsx` — złota linia łączy cztery kroki, wypełnia się z przewijaniem.
 
-⚠️ **Ten komponent jest jedynym miejscem w repo, które używa canvas, rAF i observerów.**
-Prerender (`scripts/prerender.mjs`) woła `renderToString` w gołym Node — bez `window`
-i `document`. Dlatego komponent renderuje wyłącznie `<canvas>`, a cała logika siedzi
-w `useEffect` (podczas SSG się nie wykonuje). Nie przenosić niczego z `useEffect` do ciała
-komponentu ani na poziom modułu — build padnie na prerenderze.
+Reszta strony stoi. Usługi są listą z linkami do projektów; wygląd kafelka = projekt.
+Projekty ze `status` mają przerywaną ramkę i plakietkę etapu. Na telefonie kafelki są poziome.
 
-Wygląd efektu regulują wyłącznie stałe w obiekcie `CFG` na górze pliku (gęstość, alfa,
-prędkość, próg linii). Wydajność: `IntersectionObserver` zatrzymuje pętlę poza kadrem,
-`ResizeObserver` przelicza wymiary, `visibilitychange` zatrzymuje w tle karty, sąsiedztwo
-liczone siatką przestrzenną (nie każdy-z-każdym), a `prefers-reduced-motion` rysuje jedną
-statyczną klatkę bez uruchamiania pętli. Poniżej 640 px liczba punktów spada o połowę.
+⚠️ **Treść nie może mignąć i zniknąć.** Prerender pokazuje kafelki od razu, React startuje później
+i renderuje od nowa (createRoot). Skrypt w `index.html` trzyma je ukryte najwyżej 1,2 s (klasa
+`start`); jeśli React nie zdąży, kafelki w kadrze zostają na miejscu bez animacji. Bez JS i przy
+`prefers-reduced-motion` nic nie jest ukrywane.
+
+**Przejście kafelek → podstrona** (`lib/projectTransition.js`): View Transitions API, bez biblioteki.
+BrowserRouter commituje trasę asynchronicznie, więc `ProjectDetail` i `Home` zgłaszają `domReady()`
+w `useLayoutEffect`. Powrót przywraca pozycję przewinięcia i fokus. Przewijanie na wejściu musi być
+`behavior: 'instant'`, bo `html` ma `scroll-behavior: smooth`.
+
+⚠️ Prerender woła renderer w gołym Node, bez `window`. Canvas, observery i pomiary trzymać wyłącznie
+w efektach.
 
 `AutomationChart` (wykres „Efekt automatyzacji") **nie jest już używany** — plik zostaje
 w repo, bo decyzja jest odwracalna.
@@ -339,9 +345,10 @@ Strona /portfolio filtruje po `category`.
 
 `status` + `statusNote` = etap prac projektu niewdrożonego (plakietka na karcie, notka na
 podstronie, sekcja „W liczbach" zamiast „Wyniki"). Po wdrożeniu usuń oba pola.
-`portfolioOnly: true` = projekt tylko na /portfolio, nie na stronie głównej.
+`home: { order, name, task, before?, after?, thumb?, crop? }` = kafelek na stronie głównej; bez tego
+pola projekt widać tylko na /portfolio. Liczby muszą zgadzać się z `results`.
 
-⚠️ Sekcja „O mnie" liczy projekty BEZ `status` do karty faktów — po wdrożeniu projektu
+⚠️ Sekcja „O mnie" liczy projekty BEZ `status` — po wdrożeniu projektu
 liczba na stronie głównej zmienia się sama. Nie hardkoduj jej nigdzie.
 
 Schemat projektu zasila **kartę** i **podstronę** `/portfolio/:slug`:
@@ -366,15 +373,15 @@ Grafiki powstają w generatorze obrazów wg promptów z **`docs/prompty-grafiki-
 (tam też style header do nowych sztuk i checklist odrzucania generacji). Pipeline:
 oryginał (~1 MB) → `assets-src/projects/` → `npm run graphics` → `public/projects/*.webp`
 (~20 KB). ⚠️ Oryginały MUSZĄ leżeć poza `public/` — Vite kopiuje `public/` do `dist/`
-w całości, więc trafiłyby do produkcyjnego builda. `assets-src/` jest w `.gitignore`.
+w całości, więc trafiłyby do produkcyjnego builda. Skrypt tworzy też wersje kafelkowe
+na białym tle (`public/projects/kafle/`). `assets-src/` jest w `.gitignore`.
 
 Pięć nowszych grafik (`bajkomowka`, `multiplatform`, `studio-kursow`, `klientai`,
 `lampa-zar`) to rendery z Blendera, nie z generatora: sceny opisuje
 `scripts/render-project-images.py` (polecenie w nagłówku pliku), potem `npm run graphics`.
 
 Na karcie obrazek jest dekoracyjny (`alt=""` + `aria-hidden`) — tuż obok stoi tytuł
-i opis. W hero podstrony ma pełny `imageAlt`, bo stoi samodzielnie. Karta flagship
-kadruje tę samą grafikę do 8:3; osobny szeroki wariant nie jest potrzebny.
+i opis. W hero podstrony ma pełny `imageAlt`, bo stoi samodzielnie.
 
 `og:image` i `creativeWorkLd.image` celowo zostają na `DEFAULT_OG` — crawlery
 LinkedIn/Facebook słabo obsługują WebP. Per-projektowe OG wymagałoby eksportu JPG.
@@ -398,8 +405,8 @@ LinkedIn/Facebook słabo obsługują WebP. Per-projektowe OG wymagałoby eksport
 - ✅ Domena zlotorowicz.com live + zweryfikowana w Resend
 - ✅ Backend formularza działa (maile dochodzą)
 - ✅ Zdjęcie w „O mnie" — portret 4:5 (`public/photo-kacper-portret.jpg`) w karcie ze
-  złotym offsetem, widoczny TAKŻE na mobile (nad tekstem). Pod nim karta faktów
-  z liczbami liczonymi z `projects.js` (nic nie jest hardkodowane).
+  złotym offsetem, widoczny TAKŻE na mobile (nad tekstem). Liczba wdrożeń
+  w tekście jest liczona z `projects.js` (nic nie jest hardkodowane).
 - ✅ Polityka Prywatności (RODO) — podstrona `/polityka-prywatnosci`
   (`src/pages/PrivacyPolicy.jsx`), podlinkowana w stopce + nota przy formularzu.
   Administrator: osoba prywatna (Kacper Złotorowicz, kontakt e-mail, bez NIP/adresu).

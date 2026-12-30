@@ -5,8 +5,13 @@
 // Pola podstrony: tagline, overview, how[], features[], benefits[], solution, liveUrl?
 //
 // Etap prac:     status? (np. 'Beta', 'Prototyp') + statusNote?. Brak `status` = projekt
-//                wdrożony / w codziennym użyciu; tylko takie liczy karta faktów w „O mnie".
-// portfolioOnly: true = projekt widać na /portfolio, ale nie na stronie głównej.
+//                wdrożony / w codziennym użyciu; tylko takie liczy sekcja „O mnie".
+// Kafelek na stronie głównej: home? = { order, name, task, before?, after? }. Projekt bez
+//                `home` widać tylko na /portfolio. Wdrożone idą do siatki „Problemy, które już
+//                rozwiązałem", projekty ze `status` do rzędu „Nad tym teraz pracuję".
+//                Liczby w before/after muszą zgadzać się z `results`.
+//                thumb? / crop? = kadr grafiki (object-position): miniatura na telefonie /
+//                kafelek na komputerze.
 //
 // Treść opisów pochodzi z realnej dokumentacji projektów (README/CLAUDE.md), nie jest
 // zmyślona. `results` używa par before→after albo pojedynczej wartości.
@@ -16,12 +21,19 @@
 // #FAFAF8, złoto jako materiał), generowane w AI wg promptów z
 // docs/prompty-grafiki-jasne.md albo renderowane przez scripts/render-project-images.py i optymalizowane do WebP przez `npm run graphics`.
 //
-// Karta flagship na stronie głównej kadruje tę samą grafikę do 8:3 — rendery mają
-// zapas pustego tła, więc osobny szeroki wariant nie jest potrzebny.
+// Kafelki na stronie głównej używają lżejszych wersji na białym tle z
+// public/projects/kafle/ (ten sam skrypt je generuje).
 
 export const projects = [
   {
     slug: 'translatescorm',
+    home: {
+      order: 1,
+      name: 'TranslateScorm',
+      task: 'Tłumaczenie kursu e-learningowego na 8 języków',
+      before: '1 700 zł',
+      after: '100 zł',
+    },
     title: 'TranslateScorm',
     category: 'SaaS',
     badge: 'Projekt własny · SaaS',
@@ -64,6 +76,14 @@ export const projects = [
   },
   {
     slug: 'meterbill',
+    home: {
+      order: 2,
+      name: 'MeterBill',
+      task: 'Miesięczne rozliczenie energii w budynku',
+      before: '8–12 godzin',
+      after: 'kilka kliknięć',
+      thumb: '58% 50%',
+    },
     title: 'MeterBill — rozliczanie energii',
     category: 'SaaS',
     badge: 'Zarządcy budynków · SaaS',
@@ -143,6 +163,14 @@ export const projects = [
   },
   {
     slug: 'ksiega-kancelaryjna',
+    home: {
+      order: 3,
+      name: 'Księga kancelaryjna',
+      task: 'Obsługa pisma z sądu',
+      before: 'kilka minut',
+      after: '1 kliknięcie',
+      crop: '50% 12%',
+    },
     title: 'Inteligentna księga kancelaryjna',
     category: 'AI',
     badge: 'Kancelaria prawna · AI',
@@ -221,6 +249,14 @@ export const projects = [
   },
   {
     slug: 'etykiety-dymo',
+    home: {
+      order: 5,
+      name: 'Etykiety jednym kliknięciem',
+      task: 'Wydruk etykiety prosto z pisma w Wordzie',
+      before: 'kilka minut',
+      after: '1 sekunda',
+      thumb: '82% 50%',
+    },
     title: 'Drukowanie etykiet jednym kliknięciem',
     category: 'Automatyzacja biurowa',
     badge: 'Kancelaria prawna · Word Add-in',
@@ -300,13 +336,18 @@ export const projects = [
   },
   {
     slug: 'bajkomowka',
+    home: {
+      order: 8,
+      name: 'Bajkomówka',
+      task: 'Bajka na dobranoc głosem rodzica',
+      thumb: '12% 50%',
+    },
     title: 'Bajkomówka',
     category: 'SaaS',
     badge: 'Projekt własny · Aplikacja + AI',
     status: 'Beta',
     statusNote:
       'Aplikacja działa i testują ją pierwsze zaproszone rodziny. Płatności pracują jeszcze w trybie testowym.',
-    portfolioOnly: true,
     tagline: 'Bajki na dobranoc czytane głosem rodzica',
     flagship: false,
     image: '/projects/bajkomowka.webp',
@@ -346,13 +387,17 @@ export const projects = [
   },
   {
     slug: 'multiplatform',
+    home: {
+      order: 6,
+      name: 'Multiplatform',
+      task: 'Zapisy, kursy, egzaminy i certyfikaty w jednym miejscu',
+    },
     title: 'Multiplatform — platforma szkoleniowa',
     category: 'SaaS',
     badge: 'Firmy szkoleniowe · SaaS',
     status: 'Wersja demonstracyjna',
     statusNote:
       'Platforma działa na serwerze demonstracyjnym z danymi przykładowymi i czeka na pierwszego klienta. Nazwa jest robocza.',
-    portfolioOnly: true,
     tagline: 'Szkolenia terminowe, kursy online, egzaminy i certyfikaty w jednym miejscu',
     flagship: false,
     image: '/projects/multiplatform.webp',
@@ -393,10 +438,15 @@ export const projects = [
   },
   {
     slug: 'studio-kursow',
+    home: {
+      order: 4,
+      name: 'Studio kursów wideo',
+      task: 'Lektor, montaż i instrukcja z jednego scenariusza',
+      after: '36 gotowych filmów',
+    },
     title: 'Studio kursów wideo',
     category: 'AI',
     badge: 'Szkolenia techniczne · AI + wideo',
-    portfolioOnly: true,
     tagline: 'Tutoriale z lektorem, napisami i dokumentacją z jednego scenariusza',
     flagship: false,
     image: '/projects/studio-kursow.webp',
@@ -436,13 +486,18 @@ export const projects = [
   },
   {
     slug: 'klientai',
+    home: {
+      order: 7,
+      name: 'KlientAI',
+      task: 'Trening trudnych rozmów z klientem granym przez AI',
+      thumb: '44% 50%',
+    },
     title: 'KlientAI — trener rozmów handlowych',
     category: 'AI',
     badge: 'Sprzedaż B2B · Agent głosowy',
     status: 'Pilotaż',
     statusNote:
       'Projekt w fazie pilotażu. Platforma dla kolejnych firm jest zaprojektowana i wchodzi w etap budowy, więc opis pokazuje jej docelowe działanie.',
-    portfolioOnly: true,
     tagline: 'Handlowiec ćwiczy trudną rozmowę z wirtualnym klientem, zanim trafi do prawdziwego',
     flagship: false,
     image: '/projects/klientai.webp',
@@ -482,13 +537,18 @@ export const projects = [
   },
   {
     slug: 'lampa-zar',
+    home: {
+      order: 9,
+      name: 'Lampa „Żar”',
+      task: 'Własny sterownik LED z jednym pokrętłem',
+      crop: '50% 40%',
+    },
     title: 'Lampa „Żar” — sterownik oświetlenia',
     category: 'IoT i elektronika',
     badge: 'Projekt własny · Elektronika',
     status: 'Prototyp',
     statusNote:
       'Oprogramowanie powstało na płytce rozwojowej. Własna płytka i obudowa mają komplet plików produkcyjnych do zamówienia.',
-    portfolioOnly: true,
     tagline: 'Od schematu, przez płytkę i obudowę, po sterowanie głosem',
     flagship: false,
     image: '/projects/lampa-zar.webp',

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
@@ -8,25 +8,17 @@ import Bolt from '../ui/Bolt'
 // `to` = własna trasa (przejście routerem) — tak działa Blog.
 // Kotwice idą w kolejności sekcji w Home.jsx; Blog (osobna trasa) po nich, przed Kontaktem.
 const links = [
-  { label: 'O mnie', id: 'o-mnie' },
-  { label: 'Usługi', id: 'uslugi' },
   { label: 'Realizacje', id: 'realizacje' },
+  { label: 'Usługi', id: 'uslugi' },
+  { label: 'O mnie', id: 'o-mnie' },
   { label: 'Blog', to: '/blog' },
   { label: 'Kontakt', id: 'kontakt' },
 ]
 
 function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   // Anchor-scroll działający też z podstron (/portfolio → /#id).
   // Na stronie głównej dodatkowo ustawiamy hash w URL (kopiowalna kotwica, np. /#o-mnie)
@@ -42,32 +34,29 @@ function Navbar() {
   }
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition ${
-        scrolled
-          ? 'border-b border-surface-border bg-surface-card/95 shadow-sm backdrop-blur'
-          : 'bg-transparent'
-      }`}
-    >
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-50 border-b border-surface-border bg-surface-card">
+      <nav
+        aria-label="Główne menu"
+        className="mx-auto flex min-h-[60px] max-w-page items-center justify-between px-6 md:min-h-[68px]"
+      >
         {/* Logo */}
         <Link
           to="/"
           onClick={() => location.pathname === '/' && window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-1.5 text-lg font-bold text-ink"
+          className="flex items-center gap-1.5 text-lg font-bold tracking-[-0.01em] text-ink"
         >
+          <Bolt size={30} className="-mx-2" />
           Kacper Złotorowicz
-          <Bolt size={20} className="-mt-0.5" />
         </Link>
 
         {/* Menu desktop */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-7 md:flex">
           {links.map((l) =>
             l.to ? (
               <Link
                 key={l.to}
                 to={l.to}
-                className="text-sm text-ink-soft transition hover:text-gold"
+                className="py-2.5 text-[15px] text-ink decoration-gold decoration-2 underline-offset-[6px] hover:underline"
               >
                 {l.label}
               </Link>
@@ -75,24 +64,18 @@ function Navbar() {
               <button
                 key={l.id}
                 onClick={() => goTo(l.id)}
-                className="text-sm text-ink-soft transition hover:text-gold"
+                className="py-2.5 text-[15px] text-ink decoration-gold decoration-2 underline-offset-[6px] hover:underline"
               >
                 {l.label}
               </button>
             ),
           )}
-          <button
-            onClick={() => goTo('kontakt')}
-            className="rounded-lg bg-gold px-5 py-2 text-sm font-semibold text-white transition hover:bg-gold-dark"
-          >
-            Porozmawiajmy
-          </button>
         </div>
 
         {/* Hamburger mobile */}
         <button
           onClick={() => setOpen(true)}
-          className="text-ink md:hidden"
+          className="-mr-3 p-3 text-ink md:hidden"
           aria-label="Otwórz menu"
         >
           <Menu size={24} />
@@ -108,12 +91,12 @@ function Navbar() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-surface-card md:hidden"
           >
-            <div className="flex items-center justify-between px-6 py-4">
-              <span className="flex items-center gap-1.5 text-lg font-bold text-ink">
+            <div className="flex items-center justify-between px-6 py-1.5">
+              <span className="flex items-center gap-1.5 text-lg font-bold tracking-[-0.01em] text-ink">
+                <Bolt size={30} className="-mx-2" />
                 Kacper Złotorowicz
-                <Bolt size={20} className="-mt-0.5" />
               </span>
-              <button onClick={() => setOpen(false)} aria-label="Zamknij menu">
+              <button onClick={() => setOpen(false)} aria-label="Zamknij menu" className="-mr-3 p-3">
                 <X size={24} className="text-ink" />
               </button>
             </div>
@@ -145,7 +128,7 @@ function Navbar() {
               )}
               <button
                 onClick={() => goTo('kontakt')}
-                className="mt-6 rounded-lg bg-gold px-7 py-3 text-center font-semibold text-white"
+                className="mt-6 rounded-lg bg-gold px-7 py-3 text-center font-semibold text-ink"
               >
                 Porozmawiajmy
               </button>

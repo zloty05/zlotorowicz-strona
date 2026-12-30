@@ -10,7 +10,7 @@ export const DEFAULT_OG = `${ORIGIN}/og-image.png`
 // i do JSON-LD Person.
 // Treść musi zostać zgodna z leadem w Hero.jsx — inaczej strona mówi dwoma głosami.
 export const HOME_DESCRIPTION =
-  'Kacper Złotorowicz — Automatyzacja Procesów Biznesowych. Zaczynam od Twojego procesu, nie od gotowego szablonu. Diagnozuję gdzie ucieka czas, a potem buduję rozwiązanie skrojone dokładnie pod to — z AI tam gdzie to naprawdę ma sens.'
+  'Potrzebujesz narzędzia? Zrobię je dla Ciebie. Aplikacje, automatyzacje i AI dopasowane do tego, jak naprawdę pracujesz. Automatyzacja procesów w firmach.'
 
 // Skraca opis do limitu snippetu SERP (~160 zn.) — ucina na granicy słowa, żeby nie
 // zostawiać połowy wyrazu, i dokleja wielokropek.

@@ -27,6 +27,19 @@
 
     <!-- DM Sans hostowany lokalnie (public/fonts/, @font-face w src/styles/index.css).
          Bez CDN Google — strona nie wysyła IP użytkowników do Google (RODO). -->
+
+    <!-- Trzyma kafelki realizacji ukryte, zanim React uruchomi ich wejście (patrz
+         src/lib/tileEntrance.js). Najwyżej 1,2 s: na wolnym łączu treść pokazuje się bez
+         animacji. Bez JS i przy ograniczonym ruchu nic nie jest ukrywane. -->
+    <script>
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        var root = document.documentElement
+        root.classList.add('start')
+        setTimeout(function () {
+          root.classList.remove('start')
+        }, 1200)
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
@@ -10,6 +11,11 @@ import PrivacyPolicy from './pages/PrivacyPolicy'
 import NotFound from './pages/NotFound'
 
 function App() {
+  // Po pierwszym renderze: odróżnia wczytanie strony od nawigacji (lib/tileEntrance.js).
+  useEffect(() => {
+    document.documentElement.dataset.ready = '1'
+  }, [])
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />

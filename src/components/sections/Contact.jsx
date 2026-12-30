@@ -1,29 +1,33 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { Mail, CheckCircle2, Loader2, CalendarCheck, ArrowUpRight } from 'lucide-react'
-
-// LinkedIn nie jest już dostępny w lucide-react (usunięto ikony marek) — inline SVG.
-const LinkedinIcon = ({ size = 20 }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
-  >
-    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
-  </svg>
-)
-import Section from '../ui/Section'
-import SectionLabel from '../ui/SectionLabel'
+import { CheckCircle2, Loader2 } from 'lucide-react'
+import Button from '../ui/Button'
+import { LINKEDIN_URL } from '../../lib/jsonld'
 import { bookingLinkProps } from '../../lib/booking'
 
 const EMAIL = 'kacper@zlotorowicz.com'
-const LINKEDIN_URL = 'https://www.linkedin.com/in/kacper-z%C5%82otorowicz-5a68b4159/'
 
 const inputBase =
-  'w-full rounded-lg border border-surface-border bg-surface-card px-4 py-3 text-base text-ink placeholder:text-ink-faint focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold'
+  'mt-1.5 block w-full rounded-lg border border-[#8f8879] bg-surface-card px-[13px] py-[11px] text-base font-normal text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-gold'
+
+// Etykieta obejmuje pole, więc jest z nim powiązana bez ręcznych id.
+function Field({ label, optional = false, error, className = '', children }) {
+  return (
+    <div className={className}>
+      <label className="block text-[15px] font-semibold">
+        {label}{' '}
+        {optional && <span className="text-sm font-normal text-[#5c5c5c]">(opcjonalnie)</span>}
+        {children}
+      </label>
+      {error && (
+        <p role="alert" className="mt-1 text-sm font-medium text-red-700">
+          {error.message}
+        </p>
+      )}
+    </div>
+  )
+}
 
 function Contact() {
   const {
@@ -55,129 +59,109 @@ function Contact() {
   }
 
   return (
-    <Section id="kontakt">
-      <SectionLabel label="Kontakt" />
-      <h2 className="text-3xl font-bold text-ink">Porozmawiajmy o Twoim procesie</h2>
-      <p className="mt-4 max-w-2xl text-base text-ink-soft">
-        Wybierz wygodniejszą drogę: zarezerwuj termin w moim kalendarzu albo opisz
-        proces w formularzu. Tak czy inaczej — odezwę się w ciągu 24 godzin.
-      </p>
-
-      {/* Ścieżka pierwsza: rezerwacja terminu (Microsoft Bookings, nowa karta). */}
-      <div className="mt-8 rounded-lg border border-surface-border border-t-2 border-t-gold bg-surface-card p-6 sm:p-8">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-md bg-gold-subtle text-gold-dark">
-              <CalendarCheck size={22} />
-            </span>
-            <div>
-              <h3 className="text-xl font-semibold text-ink">Umów rozmowę w kalendarzu</h3>
-              <p className="mt-1.5 max-w-md text-base text-ink-soft">
-                30 minut, bezpłatnie i bez zobowiązań. Wybierasz wolny termin, resztę
-                ustalamy na miejscu.
-              </p>
-            </div>
-          </div>
-          <a
-            {...bookingLinkProps}
-            className="inline-flex flex-none items-center justify-center gap-2 rounded-lg bg-gold px-7 py-3 font-semibold text-white transition hover:bg-gold-dark"
-          >
-            Umów bezpłatną rozmowę
-            <ArrowUpRight size={18} aria-hidden="true" />
-          </a>
-        </div>
-      </div>
-
-      {/* Ścieżka druga: formularz — dla tych, którzy wolą najpierw napisać. */}
-      <h3 className="mt-12 text-xl font-semibold text-ink">Wolisz najpierw napisać?</h3>
-      <p className="mt-2 max-w-2xl text-base text-ink-soft">
-        Opisz mi w kilku zdaniach, co robisz ręcznie, a wolałbyś, żeby działo się samo.
-      </p>
-
-      <div className="mt-8 grid gap-10 md:grid-cols-[1.5fr_1fr]">
-        {/* Formularz / success state */}
+    <section id="kontakt" className="bg-gold-subtle">
+      <div className="mx-auto grid max-w-page gap-10 px-6 py-14 md:py-24 lg:grid-cols-[5fr_6fr] lg:gap-20">
+        {/* Ścieżka pierwsza: rezerwacja terminu (Microsoft Bookings, nowa karta). */}
         <div>
+          <h2 className="text-balance text-[clamp(2rem,3.6vw,3.125rem)] font-bold leading-[1.05] tracking-[-0.035em]">
+            Opowiedz, na co brakuje Ci&nbsp;narzędzia
+          </h2>
+          <p className="mb-6 mt-[18px] text-lg text-ink-soft">
+            30 minut, bezpłatnie i&nbsp;bez zobowiązań. Wybierasz wolny termin w&nbsp;kalendarzu.
+          </p>
+          <Button {...bookingLinkProps} className="w-full sm:w-auto">
+            Umów bezpłatną rozmowę
+          </Button>
+          <div className="mt-8 flex flex-col items-start gap-1">
+            <a href={`mailto:${EMAIL}`} className="link-gold py-1.5">
+              {EMAIL}
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-gold py-1.5"
+            >
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        {/* Ścieżka druga: formularz — dla tych, którzy wolą najpierw napisać. */}
+        <div id="formularz">
           {sent ? (
-            <div className="flex flex-col items-start gap-4 rounded-lg border border-surface-border bg-surface-card p-8">
+            <div
+              role="status"
+              className="flex flex-col items-start gap-4 rounded-lg border border-surface-border bg-surface-card p-8"
+            >
               <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-subtle text-gold-dark">
-                <CheckCircle2 size={28} />
+                <CheckCircle2 size={28} aria-hidden="true" />
               </span>
-              <h3 className="text-xl font-semibold text-ink">Dziękuję za wiadomość!</h3>
-              <p className="text-base text-ink-soft">
-                Odezwę się do Ciebie w ciągu 24 godzin. Do usłyszenia!
-              </p>
-              <button
-                onClick={() => setSent(false)}
-                className="text-sm font-medium text-gold transition hover:text-gold-dark"
-              >
+              <h3 className="text-xl font-bold">Dziękuję za wiadomość!</h3>
+              <p className="text-ink-soft">Odezwę się do Ciebie w&nbsp;ciągu 24 godzin.</p>
+              <button type="button" onClick={() => setSent(false)} className="link-gold py-1.5">
                 Wyślij kolejną wiadomość
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-ink-soft">
-                  Imię i nazwisko <span className="text-gold">*</span>
-                </label>
-                <input
-                  className={inputBase}
-                  placeholder="Jan Kowalski"
-                  {...register('name', { required: 'Podaj imię i nazwisko' })}
-                />
-                {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>}
-              </div>
+            <form
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
+              aria-labelledby="formularz-tytul"
+              className="grid gap-4 sm:grid-cols-2"
+            >
+              <h3
+                id="formularz-tytul"
+                className="text-xl font-bold leading-tight tracking-[-0.01em] sm:col-span-2"
+              >
+                Wolisz napisać? Odpowiem w&nbsp;ciągu 24&nbsp;godzin.
+              </h3>
 
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-ink-soft">
-                  Firma <span className="text-ink-faint">(opcjonalne)</span>
-                </label>
-                <input className={inputBase} placeholder="Nazwa firmy" {...register('company')} />
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-ink-soft">
-                    E-mail <span className="text-gold">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    className={inputBase}
-                    placeholder="jan@firma.pl"
-                    {...register('email', {
-                      required: 'Podaj adres e-mail',
-                      pattern: {
-                        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-                        message: 'Niepoprawny adres e-mail',
-                      },
-                    })}
-                  />
-                  {errors.email && (
-                    <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="mb-1.5 block text-sm font-medium text-ink-soft">
-                    Telefon <span className="text-ink-faint">(opcjonalne)</span>
-                  </label>
-                  <input className={inputBase} placeholder="+48 600 000 000" {...register('phone')} />
-                </div>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-sm font-medium text-ink-soft">
-                  Opisz proces lub problem <span className="text-gold">*</span>
-                </label>
+              <Field
+                label="Co robisz ręcznie, a wolałbyś, żeby działo się samo?"
+                error={errors.message}
+                className="sm:col-span-2"
+              >
                 <textarea
-                  rows={5}
+                  rows={4}
+                  aria-invalid={Boolean(errors.message)}
                   className={`${inputBase} resize-y`}
-                  placeholder="Co robisz ręcznie, a wolałbyś żeby działo się samo?"
                   {...register('message', { required: 'Opisz proces lub problem' })}
                 />
-                {errors.message && (
-                  <p className="mt-1 text-sm text-red-600">{errors.message.message}</p>
-                )}
-              </div>
+              </Field>
+
+              <Field label="Imię i nazwisko" error={errors.name}>
+                <input
+                  autoComplete="name"
+                  aria-invalid={Boolean(errors.name)}
+                  className={inputBase}
+                  {...register('name', { required: 'Podaj imię i nazwisko' })}
+                />
+              </Field>
+
+              <Field label="E-mail" error={errors.email}>
+                <input
+                  type="email"
+                  autoComplete="email"
+                  aria-invalid={Boolean(errors.email)}
+                  className={inputBase}
+                  {...register('email', {
+                    required: 'Podaj adres e-mail',
+                    pattern: {
+                      value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                      message: 'Niepoprawny adres e-mail',
+                    },
+                  })}
+                />
+              </Field>
+
+              <Field label="Firma" optional>
+                <input autoComplete="organization" className={inputBase} {...register('company')} />
+              </Field>
+
+              <Field label="Telefon" optional>
+                <input type="tel" autoComplete="tel" className={inputBase} {...register('phone')} />
+              </Field>
 
               {/* Honeypot — pułapka na boty. Ukryte i poza tab-order; ludzie go nie
                   wypełniają. Jeśli przyjdzie z wartością, backend cicho odrzuca. */}
@@ -191,59 +175,41 @@ function Contact() {
               />
 
               {error && (
-                <p className="rounded-sm border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <p
+                  role="alert"
+                  className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2"
+                >
                   {error}
                 </p>
               )}
 
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-7 py-3 font-semibold text-white transition hover:bg-gold-dark disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {isSubmitting && <Loader2 size={18} className="animate-spin" />}
-                {isSubmitting ? 'Wysyłam…' : 'Wyślij wiadomość'}
-              </button>
-
-              <p className="text-xs text-ink-faint">
-                Wysyłając formularz, akceptujesz{' '}
-                <Link
-                  to="/polityka-prywatnosci"
-                  className="text-gold underline-offset-2 transition hover:text-gold-dark hover:underline"
+              <div className="sm:col-span-2">
+                <Button
+                  type="submit"
+                  variant="dark"
+                  disabled={isSubmitting}
+                  className="w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                 >
-                  Politykę Prywatności
-                </Link>{' '}
-                i wyrażasz zgodę na kontakt w sprawie Twojego zapytania.
-              </p>
+                  {isSubmitting && <Loader2 size={18} className="animate-spin" />}
+                  {isSubmitting ? 'Wysyłam…' : 'Wyślij wiadomość'}
+                </Button>
+
+                <p className="mt-4 text-sm text-[#5c5c5c]">
+                  Wysyłając formularz, akceptujesz{' '}
+                  <Link
+                    to="/polityka-prywatnosci"
+                    className="text-ink underline decoration-gold underline-offset-4"
+                  >
+                    Politykę Prywatności
+                  </Link>{' '}
+                  i&nbsp;wyrażasz zgodę na kontakt w&nbsp;sprawie Twojego zapytania.
+                </p>
+              </div>
             </form>
           )}
         </div>
-
-        {/* Dane kontaktowe */}
-        <div className="space-y-4">
-          <a
-            href={`mailto:${EMAIL}`}
-            className="flex items-center gap-3 text-base text-ink-soft transition hover:text-gold"
-          >
-            <span className="flex h-10 w-10 flex-none items-center justify-center rounded-md bg-gold-subtle text-gold-dark">
-              <Mail size={20} />
-            </span>
-            {EMAIL}
-          </a>
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-3 text-base text-ink-soft transition hover:text-gold"
-          >
-            <span className="flex h-10 w-10 flex-none items-center justify-center rounded-md bg-gold-subtle text-gold-dark">
-              <LinkedinIcon size={20} />
-            </span>
-            LinkedIn
-          </a>
-        </div>
       </div>
-    </Section>
+    </section>
   )
 }
 
