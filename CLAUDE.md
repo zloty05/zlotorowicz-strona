@@ -112,7 +112,7 @@ src/
   pages/           Home.jsx, Portfolio.jsx, ProjectDetail.jsx (podstrona projektu),
                    Blog.jsx (lista wpisów), BlogPost.jsx (wpis),
                    PrivacyPolicy.jsx (Polityka Prywatności / RODO)
-  data/            projects.js   (7 projektów + lista kategorii)
+  data/            projects.js   (12 projektów + lista kategorii)
                    posts.generated.js  ⚠️ GENEROWANY z content/blog/*.md — nie edytuj
   styles/          index.css     (Tailwind + @font-face DM Sans lokalnie + focus gold + smooth scroll)
   App.jsx          routing: / → Home, /portfolio, /portfolio/:slug, /blog, /blog/:slug,
@@ -330,12 +330,18 @@ tworzy rekordy DNS, czego API z tokenem OAuth wranglera NIE robi — brak `dns_r
 
 ## Dane projektów — src/data/projects.js
 
-7 realizacji (slug): `translatescorm` (flagship, SaaS), `meterbill` (SaaS),
+12 projektów (slug). Wdrożone: `translatescorm` (flagship, SaaS), `meterbill` (SaaS),
 `draft-generator` (AI), `ksiega-kancelaryjna` (AI), `podcast-z-biuletynu` (AI),
-`konfigurator-wago` (Automatyzacja biurowa), `etykiety-dymo` (Automatyzacja biurowa).
+`konfigurator-wago` (Automatyzacja biurowa), `etykiety-dymo` (Automatyzacja biurowa),
+`studio-kursow` (AI). W toku (mają `status`): `bajkomowka` (beta), `multiplatform`
+(wersja demonstracyjna), `klientai` (pilotaż), `lampa-zar` (prototyp, IoT i elektronika).
 Strona /portfolio filtruje po `category`.
 
-⚠️ Sekcja „O mnie" liczy `projects.length` do karty faktów — po dodaniu projektu
+`status` + `statusNote` = etap prac projektu niewdrożonego (plakietka na karcie, notka na
+podstronie, sekcja „W liczbach" zamiast „Wyniki"). Po wdrożeniu usuń oba pola.
+`portfolioOnly: true` = projekt tylko na /portfolio, nie na stronie głównej.
+
+⚠️ Sekcja „O mnie" liczy projekty BEZ `status` do karty faktów — po wdrożeniu projektu
 liczba na stronie głównej zmienia się sama. Nie hardkoduj jej nigdzie.
 
 Schemat projektu zasila **kartę** i **podstronę** `/portfolio/:slug`:
@@ -361,6 +367,10 @@ Grafiki powstają w generatorze obrazów wg promptów z **`docs/prompty-grafiki-
 oryginał (~1 MB) → `assets-src/projects/` → `npm run graphics` → `public/projects/*.webp`
 (~20 KB). ⚠️ Oryginały MUSZĄ leżeć poza `public/` — Vite kopiuje `public/` do `dist/`
 w całości, więc trafiłyby do produkcyjnego builda. `assets-src/` jest w `.gitignore`.
+
+Pięć nowszych grafik (`bajkomowka`, `multiplatform`, `studio-kursow`, `klientai`,
+`lampa-zar`) to rendery z Blendera, nie z generatora: sceny opisuje
+`scripts/render-project-images.py` (polecenie w nagłówku pliku), potem `npm run graphics`.
 
 Na karcie obrazek jest dekoracyjny (`alt=""` + `aria-hidden`) — tuż obok stoi tytuł
 i opis. W hero podstrony ma pełny `imageAlt`, bo stoi samodzielnie. Karta flagship

@@ -42,13 +42,34 @@ if (files.length === 0) {
   process.exit(0)
 }
 
+// Rendery z Blendera (scripts/render-project-images.py) mają przezroczyste tło z czarnym
+// cieniem w kanale alfa. Podkładamy kolor `surface`, a cień ocieplamy — czarny na
+// kremowym wygląda jak zabrudzenie. Obrazy bez alfy (z generatora) przechodzą bez zmian.
+const SURFACE = [250, 250, 248]
+const SHADOW = [84, 66, 40]
+async function loadSource(path) {
+  if (!(await sharp(path).metadata()).hasAlpha) return sharp(path)
+  const { data, info } = await sharp(path).raw().toBuffer({ resolveWithObject: true })
+  const out = Buffer.alloc(info.width * info.height * 3)
+  for (let i = 0, o = 0; i < data.length; i += 4, o += 3) {
+    const a = data[i + 3] / 255
+    // Odejmujemy śladową mgiełkę na całej podłodze (~3%), żeby tło było równe.
+    const k = a > 0.98 ? 1 : Math.max(0, (a - 0.03) / 0.97)
+    for (let c = 0; c < 3; c++) {
+      const color = a > 0.98 ? data[i + c] : Math.max(data[i + c], SHADOW[c])
+      out[o + c] = Math.round(color * k + SURFACE[c] * (1 - k))
+    }
+  }
+  return sharp(out, { raw: { width: info.width, height: info.height, channels: 3 } })
+}
+
 for (const file of files) {
   const { name } = parse(file)
   const out = join(outDir, `${name}.webp`)
 
   // withoutEnlargement: gdyby ktoś wrzucił grafikę mniejszą niż TARGET_WIDTH,
   // nie rozciągamy jej (rozmycie), tylko zostawiamy oryginalny rozmiar.
-  await sharp(join(srcDir, file))
+  await (await loadSource(join(srcDir, file)))
     .resize({ width: TARGET_WIDTH, withoutEnlargement: true })
     .webp({ quality: QUALITY })
     .toFile(out)

@@ -63,6 +63,8 @@ function ProjectDetail() {
 
   const {
     badge,
+    status,
+    statusNote,
     title,
     tagline,
     overview,
@@ -105,11 +107,17 @@ function ProjectDetail() {
         transition={{ duration: 0.5 }}
         className="mt-6"
       >
-        <Badge variant="category" className="self-start">
-          {badge}
-        </Badge>
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="category">{badge}</Badge>
+          {status && <Badge variant="status">{status}</Badge>}
+        </div>
         <h1 className="mt-4 text-4xl font-bold text-ink sm:text-5xl">{title}</h1>
         <p className="mt-3 max-w-2xl text-lg text-ink-soft">{tagline}</p>
+        {statusNote && (
+          <p className="mt-4 max-w-2xl border-l-2 border-gold pl-4 text-base text-ink-soft">
+            {statusNote}
+          </p>
+        )}
 
         <div className="mt-6 flex flex-wrap gap-2">
           {stack.map((tech) => (
@@ -189,7 +197,8 @@ function ProjectDetail() {
       {/* Wyniki */}
       {results?.length > 0 && (
         <section className="mt-14">
-          <SectionLabel label="Wyniki" as="h2" />
+          {/* Projekt w toku nie ma jeszcze wyników, tylko parametry. */}
+          <SectionLabel label={status ? 'W liczbach' : 'Wyniki'} as="h2" />
           <div className="mt-2 grid gap-4 sm:grid-cols-2">
             {results.map((r) => (
               <div

@@ -9,7 +9,7 @@ import Badge from './Badge'
 // `as` ustawia poziom nagłówka tytułu karty — domyślnie h3 (karta stoi pod H2
 // sekcji), ale na /portfolio karty są bezpośrednio pod H1, więc dostają h2.
 function ProjectCard({ project, flagship = false, as: TitleTag = 'h3' }) {
-  const { slug, badge, title, problem, results, stack, image } = project
+  const { slug, badge, status, title, problem, results, stack, image } = project
 
   return (
     <Link
@@ -44,9 +44,10 @@ function ProjectCard({ project, flagship = false, as: TitleTag = 'h3' }) {
           </div>
         )}
 
-        <Badge variant="category" className="self-start">
-          {badge}
-        </Badge>
+        <div className="flex flex-wrap gap-2">
+          <Badge variant="category">{badge}</Badge>
+          {status && <Badge variant="status">{status}</Badge>}
+        </div>
 
         <TitleTag
           className={`mt-4 font-semibold text-ink ${flagship ? 'text-2xl' : 'text-xl'}`}

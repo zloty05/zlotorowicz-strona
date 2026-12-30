@@ -15,7 +15,7 @@ const item = {
 
 function CaseStudies() {
   const flagship = projects.find((p) => p.flagship)
-  const rest = projects.filter((p) => !p.flagship)
+  const rest = projects.filter((p) => !p.flagship && !p.portfolioOnly)
 
   return (
     <Section id="realizacje">

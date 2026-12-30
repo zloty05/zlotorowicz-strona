@@ -26,7 +26,7 @@ function Portfolio() {
       <Seo
         path="/portfolio"
         title={`Portfolio — realizacje automatyzacji · ${SITE_NAME}`}
-        description="Zobacz realizacje: platformy SaaS, rozwiązania oparte o AI i automatyzacje pracy biurowej. Sześć wdrożonych projektów z opisem problemu, rozwiązania i wyników."
+        description="Zobacz realizacje: platformy SaaS, rozwiązania oparte o AI, automatyzacje pracy biurowej i elektronika. Od prototypów po wdrożone systemy."
       />
       <SectionLabel label="Portfolio" />
       <h1 className="text-4xl font-bold text-ink sm:text-5xl">Wszystkie projekty</h1>

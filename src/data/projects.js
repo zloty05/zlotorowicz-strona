@@ -4,13 +4,17 @@
 // Pola karty:    badge, title, problem, results, stack, image?, imageAlt?
 // Pola podstrony: tagline, overview, how[], features[], benefits[], solution, liveUrl?
 //
+// Etap prac:     status? (np. 'Beta', 'Prototyp') + statusNote?. Brak `status` = projekt
+//                wdrożony / w codziennym użyciu; tylko takie liczy karta faktów w „O mnie".
+// portfolioOnly: true = projekt widać na /portfolio, ale nie na stronie głównej.
+//
 // Treść opisów pochodzi z realnej dokumentacji projektów (README/CLAUDE.md), nie jest
 // zmyślona. `results` używa par before→after albo pojedynczej wartości.
 //
 // Grafiki (image/imageAlt) są opcjonalne — projekt bez nich renderuje się normalnie,
 // tylko bez obrazka. To izometryczne rendery 16:9 z public/projects/ (kremowe tło
 // #FAFAF8, złoto jako materiał), generowane w AI wg promptów z
-// docs/prompty-grafiki-jasne.md i optymalizowane do WebP przez `npm run graphics`.
+// docs/prompty-grafiki-jasne.md albo renderowane przez scripts/render-project-images.py i optymalizowane do WebP przez `npm run graphics`.
 //
 // Karta flagship na stronie głównej kadruje tę samą grafikę do 8:3 — rendery mają
 // zapas pustego tła, więc osobny szeroki wariant nie jest potrzebny.
@@ -294,6 +298,234 @@ export const projects = [
     ],
     stack: ['Claude AI', 'ElevenLabs', 'Node.js', 'Python'],
   },
+  {
+    slug: 'bajkomowka',
+    title: 'Bajkomówka',
+    category: 'SaaS',
+    badge: 'Projekt własny · Aplikacja + AI',
+    status: 'Beta',
+    statusNote:
+      'Aplikacja działa i testują ją pierwsze zaproszone rodziny. Płatności pracują jeszcze w trybie testowym.',
+    portfolioOnly: true,
+    tagline: 'Bajki na dobranoc czytane głosem rodzica',
+    flagship: false,
+    image: '/projects/bajkomowka.webp',
+    imageAlt:
+      'Grafika: mikrofon, od którego biegnie złota fala dźwięku do otwartej książki ze złotym księżycem i gwiazdami',
+    problem:
+      'Dziecko chce bajki na dobranoc głosem mamy lub taty także wtedy, gdy rodzic jest w delegacji, na nocnej zmianie albo po prostu nie ma już siły czytać.',
+    solution:
+      'Aplikacja na telefon, w której rodzic raz nagrywa swój głos, a potem dziecko słucha nim czytanych bajek: gotowych z biblioteki, wymyślonych przez AI albo wklejonych.',
+    overview:
+      'Rodzic czyta do telefonu przez około dwie minuty i na tej podstawie powstaje kopia jego głosu. Od tej chwili aplikacja czyta nim klasyczne bajki i legendy, własne teksty rodzica albo historie napisane przez AI na zamówienie, na przykład o pierwszym dniu w żłobku. Tekst jest dopasowany do wieku dziecka i sprawdzany pod kątem bezpieczeństwa treści, a nagranie kończy się wyciszeniem i spokojną melodią. To kompletny produkt: konta, portfel, płatności, kolejka nagrań, kontrola kosztów i usuwanie danych na żądanie.',
+    how: [
+      'Rodzic nagrywa w telefonie próbkę głosu, a samouczek prowadzi go krok po kroku.',
+      'Wybiera bajkę z biblioteki, wkleja własny tekst albo opisuje w kilku słowach, o czym ma być nowa historia.',
+      'Widzi cenę przed zamówieniem. Serwer nagrywa bajkę jego głosem i dodaje melodię na koniec.',
+      'Wieczorem układa kolejkę bajek, ustawia wyłącznik czasowy i odkłada telefon.',
+    ],
+    features: [
+      'Kopia głosu rodzica z krótkiej próbki, do czterech głosów na koncie',
+      'Bajki pisane przez AI według zasad dla pięciu grup wiekowych',
+      'Portfel z doładowaniem przez Stripe i automatyczne zwroty za nieudane nagranie',
+      'Kolejka na wieczór, odtwarzanie losowe i wyłącznik czasowy',
+      'Usunięcie głosu albo całego konta jednym przyciskiem',
+      'Codzienny raport zużycia i ostrzeżenia, zanim skończy się limit usług AI',
+    ],
+    benefits: [
+      'Dziecko zasypia przy znajomym głosie, nawet gdy rodzica nie ma w domu',
+      'Koszt każdego nagrania jest znany z góry, dla rodzica i dla właściciela aplikacji',
+      'Działa w przeglądarce telefonu, bez instalowania ze sklepu',
+    ],
+    results: [
+      { label: 'Próbka potrzebna do kopii głosu', value: 'ok. 2 minuty' },
+      { label: 'Głosy na jednym koncie', value: 'do 4' },
+      { label: 'Testy automatyczne', value: 'ponad 1 200' },
+    ],
+    stack: ['Claude AI', 'ElevenLabs', 'React (PWA)', 'Python', 'Supabase', 'Stripe'],
+  },
+  {
+    slug: 'multiplatform',
+    title: 'Multiplatform — platforma szkoleniowa',
+    category: 'SaaS',
+    badge: 'Firmy szkoleniowe · SaaS',
+    status: 'Wersja demonstracyjna',
+    statusNote:
+      'Platforma działa na serwerze demonstracyjnym z danymi przykładowymi i czeka na pierwszego klienta. Nazwa jest robocza.',
+    portfolioOnly: true,
+    tagline: 'Szkolenia terminowe, kursy online, egzaminy i certyfikaty w jednym miejscu',
+    flagship: false,
+    image: '/projects/multiplatform.webp',
+    imageAlt:
+      'Grafika: złota platforma z czterema modułami — kalendarzem, kursem wideo, egzaminem i certyfikatem — połączona liniami z czterema organizacjami',
+    problem:
+      'Firma szkoleniowa prowadzi zapisy w formularzu, listy obecności w Excelu, kursy w Moodle, a certyfikaty i płatności jeszcze gdzie indziej. Te same dane przepisuje kilka razy.',
+    solution:
+      'Platforma, która prowadzi uczestnika od zapisu i płatności, przez szkolenie lub kurs online, po egzamin i certyfikat. Każda organizacja ma własny adres, wygląd i zestaw modułów.',
+    overview:
+      'Multiplatform łączy dwa światy, które zwykle żyją w osobnych narzędziach: szkolenia w konkretnych terminach oraz kursy online do samodzielnego przejścia. Jedna instalacja obsługuje wiele organizacji, a ich dane są rozdzielone na poziomie bazy, co przy każdej zmianie sprawdzają testy automatyczne. Moduły włącza się osobno dla każdego klienta, więc organizator szkoleń stacjonarnych nie widzi funkcji, których nie potrzebuje.',
+    how: [
+      'Kreator zakłada nową organizację: adres, kolory, logo, moduły i pierwszego administratora.',
+      'Administrator publikuje szkolenia z terminami i limitem miejsc albo wgrywa gotowy kurs SCORM.',
+      'Uczestnik zapisuje się, płaci online i dostaje przypomnienia. Zwolnione miejsce trafia do osoby z listy oczekujących.',
+      'Po zaliczeniu szkolenia lub egzaminu system sam wystawia certyfikat z kodem QR do weryfikacji.',
+    ],
+    features: [
+      'Terminy, zapisy, listy oczekujących i listy obecności',
+      'Kursy SCORM 1.2 i 2004 z zapamiętywaniem postępu',
+      'Egzaminy z banku pytań, ankiety i raporty z eksportem do Excela',
+      'Certyfikaty PDF z publiczną weryfikacją',
+      'Płatności przez Stripe i faktury przez Fakturownię',
+      'Własna domena klienta i strona z katalogiem szkoleń',
+      'Interfejs po polsku i angielsku',
+    ],
+    benefits: [
+      'Dane uczestnika wpisuje się raz, od zapisu po certyfikat',
+      'Uczestnik widzi markę organizatora, a nie dostawcy platformy',
+      'Organizacja korzysta tylko z tych modułów, których potrzebuje',
+    ],
+    results: [
+      { label: 'Moduły włączane osobno', value: 'szkolenia, kursy, egzaminy, ankiety, certyfikaty' },
+      { label: 'Formaty kursów', value: 'SCORM 1.2 i 2004' },
+      { label: 'Udokumentowane decyzje techniczne', value: 'ponad 60' },
+    ],
+    stack: ['FastAPI', 'PostgreSQL', 'React', 'Docker', 'Stripe', 'SCORM'],
+  },
+  {
+    slug: 'studio-kursow',
+    title: 'Studio kursów wideo',
+    category: 'AI',
+    badge: 'Szkolenia techniczne · AI + wideo',
+    portfolioOnly: true,
+    tagline: 'Tutoriale z lektorem, napisami i dokumentacją z jednego scenariusza',
+    flagship: false,
+    image: '/projects/studio-kursow.webp',
+    imageAlt:
+      'Grafika: sterownik przemysłowy połączony złotą linią z ekranem odtwarzającym film, a dalej z rzędem kart dokumentacji',
+    problem:
+      'Kurs wideo o oprogramowaniu to nagrywanie ekranu, lektor, montaż, napisy i instrukcja, każde w innym narzędziu. Jedna zmiana w tekście oznacza powtórkę kilku etapów.',
+    solution:
+      'Zestaw narzędzi, który ze scenariusza tworzy cały kurs: sam steruje programem na ekranie, nagrywa go, dodaje lektora, montuje film i składa dokumentację krok po kroku.',
+    overview:
+      'Studio powstało przy produkcji kursu wizualizacji WAGO PLC Visu na prawdziwym sterowniku. Najpierw powstaje głos lektora, a potem nagranie ekranu dopasowane do długości każdego zdania, dlatego obraz i słowa idą równo. Sprawdzone narzędzia i zasady zostały wydzielone do wspólnego warsztatu i służą teraz do kolejnego tematu: serii krótkich filmów o panelu WWW sterowników WAGO (WBM), z których każdy odpowiada na jedno pytanie integratora.',
+    how: [
+      'Powstaje lista ujęć: co widać na ekranie i co w tej chwili mówi lektor. Ekspert ją zatwierdza.',
+      'Syntezator czyta tekst, a automat sprawdza wymowę, zamieniając nagranie z powrotem na tekst.',
+      'Skrypt wykonuje kroki w przeglądarce lub programie i nagrywa ekran w tempie lektora.',
+      'Montaż, kontrola jakości, napisy, rozdziały i dokumentacja ze zrzutami powstają z tych samych danych.',
+    ],
+    features: [
+      'Automatyczne nagrywanie przeglądarki, programów Windows i slajdów',
+      'Polski lektor z syntezy mowy z kontrolą wymowy',
+      'Napisy i rozdziały do każdego filmu',
+      'Dokumentacja DOCX i PDF ze zrzutami z nagrań',
+      'Maskowanie wrażliwych danych na ekranie',
+      'Zabezpieczenia: na sterowniku przechodzą tylko zatwierdzone zmiany',
+    ],
+    benefits: [
+      'Poprawka zdania zwykle nie wymaga ponownego nagrywania ekranu',
+      'Wszystkie filmy mają ten sam głos, tempo i poziom',
+      'Ekspert zajmuje się treścią, a nie montażem',
+    ],
+    results: [
+      { label: 'Zmontowane filmy', value: '36 (dwa kursy)' },
+      { label: 'Łączny czas filmów', value: 'ponad 100 minut' },
+      { label: 'Dokumentacja kursu PLC Visu', value: '429 stron' },
+    ],
+    stack: ['Claude AI', 'ElevenLabs', 'Playwright', 'Python', 'FFmpeg', 'CODESYS'],
+  },
+  {
+    slug: 'klientai',
+    title: 'KlientAI — trener rozmów handlowych',
+    category: 'AI',
+    badge: 'Sprzedaż B2B · Agent głosowy',
+    status: 'Pilotaż',
+    statusNote:
+      'Projekt w fazie pilotażu. Platforma dla kolejnych firm jest zaprojektowana i wchodzi w etap budowy, więc opis pokazuje jej docelowe działanie.',
+    portfolioOnly: true,
+    tagline: 'Handlowiec ćwiczy trudną rozmowę z wirtualnym klientem, zanim trafi do prawdziwego',
+    flagship: false,
+    image: '/projects/klientai.webp',
+    imageAlt:
+      'Grafika: dwa dymki rozmowy z falą dźwięku, jasny i złoty, a obok karta oceny ze złotymi paskami wyników',
+    problem:
+      'Handlowcy uczą się trudnych rozmów na prawdziwych klientach. Odgrywanie scenek zajmuje czas trenera, a jego ocena zależy od dnia i od osoby.',
+    solution:
+      'Trener rozmów, w którym handlowiec rozmawia głosowo z klientem AI, a zaraz potem dostaje raport: co wyszło, co poprawić i jakie zdanie powiedzieć następnym razem.',
+    overview:
+      'KlientAI jest przeznaczony dla firm ze sprzedażą doradczą B2B. Wirtualny klient ma swoją sytuację, obiekcje i pytania techniczne przygotowane na podstawie materiałów firmy. Każdą rozmowę ocenia ta sama, wersjonowana lista kryteriów, dzięki czemu wyniki kolejnych prób da się porównać. Raport z treningu widzi tylko handlowiec, a szef zespołu dostaje wyniki zbiorcze. System nie ocenia tonu głosu ani emocji.',
+    how: [
+      'Firma przekazuje materiały o produkcie, a AI przygotowuje z nich szkic scenariusza ze wskazaniem źródeł.',
+      'Ekspert z firmy sprawdza fakty i zatwierdza scenariusz.',
+      'Handlowiec otwiera osobisty link i prowadzi rozmowę głosową z wirtualnym klientem.',
+      'Po rozmowie dostaje ocenę, dwie mocne strony, dwie rzeczy do poprawy i zadanie na kolejną próbę.',
+    ],
+    features: [
+      'Rozmowa głosowa w przeglądarce, bez instalacji',
+      'Ocena według stałych kryteriów, z cytatami z rozmowy',
+      'Scenariusze z materiałów firmy, zatwierdzane przez człowieka',
+      'Osobny tryb treningu i egzaminu',
+      'Raport końcowy dla zarządu',
+      'Bez zapisywania nagrań audio',
+    ],
+    benefits: [
+      'Błędy zdarzają się na treningu, a nie u klienta',
+      'Każdy handlowiec jest oceniany według tych samych zasad',
+      'Szef zespołu widzi, nad czym pracować, bez podsłuchiwania ćwiczeń',
+    ],
+    results: [
+      { label: 'Raport po rozmowie', value: 'cel: do ok. 3 minut' },
+      { label: 'Długość rozmowy', value: 'do 15 minut' },
+      { label: 'Planowany pilotaż w firmie', value: '8–10 osób, 4–6 tygodni' },
+    ],
+    stack: ['Claude AI', 'ElevenLabs Agents', 'TypeScript', 'React', 'Supabase'],
+  },
+  {
+    slug: 'lampa-zar',
+    title: 'Lampa „Żar” — sterownik oświetlenia',
+    category: 'IoT i elektronika',
+    badge: 'Projekt własny · Elektronika',
+    status: 'Prototyp',
+    statusNote:
+      'Oprogramowanie powstało na płytce rozwojowej. Własna płytka i obudowa mają komplet plików produkcyjnych do zamówienia.',
+    portfolioOnly: true,
+    tagline: 'Od schematu, przez płytkę i obudowę, po sterowanie głosem',
+    flagship: false,
+    image: '/projects/lampa-zar.webp',
+    imageAlt:
+      'Grafika: rozłożona na warstwy obudowa sterownika ze złotą płytką elektroniki, połączona przewodem ze zwojem taśmy LED',
+    problem:
+      'Gotowe sterowniki taśm LED są zwykle za duże, żeby ukryć je w meblu, albo zmuszają do sięgania po telefon, gdy chcesz tylko przyciemnić światło.',
+    solution:
+      'Miniaturowy sterownik taśmy LED z regulacją jasności i barwy światła. Działa z pokrętła, przez Wi-Fi i głosem przez Alexę, a mieści się w obudowie do przykręcenia w meblu.',
+    overview:
+      'Lampa „Żar” to projekt sprzętowy przeprowadzony od pomysłu do plików produkcyjnych: schemat, dwuwarstwowa płytka z modułem ESP32-C6, lista elementów dla fabryki, obudowa do druku 3D i oprogramowanie. Prototypem steruje się jednym pokrętłem: kliknięcie włącza światło, obrót zmienia jasność, a obrót z wciśnięciem barwę od ciepłej do zimnej. Kolejne wersje programu wgrywa się przez Wi-Fi, bez rozkręcania mebla.',
+    how: [
+      'Prototyp na płytce rozwojowej sprawdza sterowanie światłem i obsługę jednym pokrętłem.',
+      'Układ trafia na własną płytkę z zabezpieczeniami, przygotowaną do automatycznego montażu.',
+      'Obudowa powstaje z wymiarów płytki: zatrzaski, okienka do złączy i uszy do przykręcenia.',
+      'Po montażu przewody wpina się w złączki sprężynowe, a aktualizacje idą przez Wi-Fi.',
+    ],
+    features: [
+      'Płynna regulacja jasności i barwy światła',
+      'Jedno pokrętło do wszystkiego, bez aplikacji',
+      'Sterowanie głosem przez Alexę',
+      'Zasilanie 12–24 V i złączki WAGO',
+      'Obudowa na zatrzaski, bez kleju',
+      'Aktualizacje oprogramowania przez Wi-Fi',
+    ],
+    benefits: [
+      'Światłem steruje się ręką, a telefon i głos są dodatkiem',
+      'Sterownik znika w meblu',
+      'Elektronika, obudowa i program pasują do siebie, bo powstały razem',
+    ],
+    results: [
+      { label: 'Wymiary płytki', value: '31,5 × 34 mm' },
+      { label: 'Zakres barwy światła', value: '2700–6500 K' },
+      { label: 'Zasilanie', value: '12–24 V' },
+    ],
+    stack: ['ESP32', 'C++', 'ESPHome', 'EasyEDA', 'Druk 3D'],
+  },
 ]
 
-export const categories = ['Wszystkie', 'SaaS', 'AI', 'Automatyzacja biurowa']
+export const categories = ['Wszystkie', 'SaaS', 'AI', 'Automatyzacja biurowa', 'IoT i elektronika']

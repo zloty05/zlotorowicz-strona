@@ -19,7 +19,8 @@ const points = [
 // Liczby liczone z danych, nie wpisane ręcznie — karta aktualizuje się sama, gdy
 // dodasz projekt do projects.js. Zgodnie z zasadą „nic nie jest zmyślone" (lib/jsonld.js).
 const facts = [
-  { value: String(projects.length), label: 'wdrożonych projektów' },
+  // Projekty ze `status` (beta, prototyp…) nie są wdrożone, więc się tu nie liczą.
+  { value: String(projects.filter((p) => !p.status).length), label: 'wdrożonych projektów' },
   // categories[0] === 'Wszystkie' to etykieta filtra w UI, nie obszar — stąd -1.
   { value: String(categories.length - 1), label: 'obszary automatyzacji' },
 ]
