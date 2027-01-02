@@ -173,6 +173,10 @@ Motyw: **bałagan układa się w porządek**. Trzy miejsca, jedna zasada:
 
 1. `ui/HeroGrid.jsx` — rozrzucone punkty układają się w siatkę wyrównaną do krawędzi kolumny
    (tych samych, na których stoją kafelki). Po ok. 5 s pętla się kończy, nic nie działa w tle.
+   Siatka wypełnia całe Hero, a pod tekstem blednie: krycie wynika z odległości od prawdziwych
+   prostokątów tekstu i przycisków, więc po zmianie hasła nic nie trzeba dostrajać. Siłę pod
+   tekstem ustawia `UNDER_TEXT`, a zasięg blednięcia `TEXT_FADE`. Ułożona siatka jest rysowana
+   raz i trzymana w pamięci.
 2. `lib/tileEntrance.js` — kafelki realizacji wchodzą lekko rozrzucone i trafiają na miejsca,
    potem złota linia przekreśla „przed” i odsłania „po”.
 3. `Process.jsx` — złota linia łączy cztery kroki, wypełnia się z przewijaniem.
